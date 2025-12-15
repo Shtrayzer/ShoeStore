@@ -15,8 +15,8 @@ import com.example.shoestore.ui.theme.CustomColors
 import org.w3c.dom.Text
 
 @Composable
-fun AccentButton(modifier: Modifier = Modifier, text: String, onClick: () -> Unit) {
-    Button(modifier = modifier, onClick = onClick, shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = CustomColors.accent, disabledContainerColor = CustomColors.disable)) {
+fun AccentButton(modifier: Modifier = Modifier, text: String, onClick: () -> Unit, enabled: Boolean = true) {
+    Button(modifier = modifier, onClick = onClick, shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = CustomColors.accent, disabledContainerColor = CustomColors.disable, disabledContentColor = CustomColors.block), enabled = enabled) {
         Text(text = text)
     }
 }
