@@ -16,10 +16,9 @@ import org.w3c.dom.Text
 
 @Composable
 fun AccentButton(modifier: Modifier = Modifier, text: String, onClick: () -> Unit) {
-    Button(onClick = onClick, shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = CustomColors.accent)) {
+    Button(modifier = modifier, onClick = onClick, shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = CustomColors.accent, disabledContainerColor = CustomColors.disable)) {
         Text(text = text)
     }
-
 }
 
 @Preview
