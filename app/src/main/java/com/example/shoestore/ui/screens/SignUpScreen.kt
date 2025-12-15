@@ -1,9 +1,5 @@
 package com.example.shoestore.ui.screens
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkOut
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -17,11 +13,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -33,29 +26,32 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ModifierLocalBeyondBoundsLayout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shoestore.R
 import com.example.shoestore.ui.components.AccentButton
+import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.CustomCheckbox
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
+import com.example.shoestore.ui.viewmodels.SignUpViewModel
 
 @Composable
-fun SignUpScreen(modifier: Modifier = Modifier) {
+fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel) {
     var userName by remember { mutableStateOf(value = "") }
     var email by remember { mutableStateOf(value = "") }
     var password by remember { mutableStateOf(value = "") }
     var checkBoxClicked by remember { mutableStateOf(value = false) }
     var isShowPassword by remember { mutableStateOf(value = false) }
-    Column(modifier = Modifier.fillMaxSize().background(Color.White).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .background(Color.White)
+        .padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(modifier = Modifier.weight(1f))
         Text(text = stringResource(R.string.register_account), fontSize = 32.sp)
         Spacer(modifier = Modifier.height(8.dp))
@@ -105,20 +101,27 @@ fun SignUpScreen(modifier: Modifier = Modifier) {
             }
         }
         Spacer(modifier = Modifier.height(24.dp))
-        AccentButton(modifier = Modifier.fillMaxWidth().height(50.dp), text = stringResource(R.string.sign_up), onClick = {
+        AccentButton(modifier = Modifier
+            .fillMaxWidth()
+            .height(50.dp), text = stringResource(R.string.sign_up), onClick = {
             if(userName.isNotBlank() &&
                 isValidEmail(email) &&
                 password.length >= 6 &&
                 checkBoxClicked) {
                     // запрос к серверу
             } else {
-                // сообщение о заполнении полей
+                viewModel.showError("Необходимо заполнить все поля валидными данными и подтвердить согласие на обработку данных")
             }
         }, enabled = checkBoxClicked)
         Spacer(modifier = Modifier.weight(1f))
         Text(text = stringResource(R.string.have_account))
         Spacer(modifier = Modifier.height(45.dp))
     }
+    CustomAlertDialog(
+        show = viewModel.showDialog.value,
+        onDismiss = { viewModel.hideDialog() },
+        text = viewModel.dialogText.value
+    )
 }
 
 fun isValidEmail(email: String): Boolean {
@@ -128,5 +131,5 @@ fun isValidEmail(email: String): Boolean {
 @Preview
 @Composable
 private fun SignUpScreenPreview() {
-    SignUpScreen()
+    SignUpScreen(viewModel = SignUpViewModel())
 }

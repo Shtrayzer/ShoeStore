@@ -11,20 +11,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.shoestore.ui.screens.SignUpScreen
 import com.example.shoestore.ui.theme.ShoeStoreTheme
+import com.example.shoestore.ui.viewmodels.SignUpViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        val signUpViewModel: SignUpViewModel = SignUpViewModel()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             ShoeStoreTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                SignUpScreen(viewModel = signUpViewModel)
             }
         }
     }
