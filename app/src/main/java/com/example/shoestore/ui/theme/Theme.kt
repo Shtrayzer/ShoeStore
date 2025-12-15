@@ -23,7 +23,6 @@ fun ShoeStoreTheme(
     val customColors = CustomColors
 
     MaterialTheme(
-        typography = Typography
     ) {
         ProvideCustomColors(customColors = customColors) {
             content()
