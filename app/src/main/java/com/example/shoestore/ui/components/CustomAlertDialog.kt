@@ -9,7 +9,7 @@ import androidx.compose.runtime.Composable
 fun CustomAlertDialog(
     show: Boolean,
     onDismiss: () -> Unit,
-    title: String = "Внимание",
+    title: String,
     text: String
     ) {
         if (show) {

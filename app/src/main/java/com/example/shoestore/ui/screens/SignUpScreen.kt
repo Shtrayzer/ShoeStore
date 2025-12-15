@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -39,7 +38,7 @@ import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.CustomCheckbox
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
-import com.example.shoestore.ui.viewmodels.SignUpViewModel
+import com.example.shoestore.ui.viewmodel.SignUpViewModel
 
 @Composable
 fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel) {

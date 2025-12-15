@@ -1,0 +1,61 @@
+package com.example.shoestore.ui.viewmodel
+
+import android.R
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.ViewModel
+import androidx.compose.runtime.State
+import androidx.lifecycle.viewModelScope
+import com.example.shoestore.data.RetrofitInstance
+import com.example.shoestore.data.model.SignUpRequest
+import kotlinx.coroutines.launch
+
+class SignUpViewModel : ViewModel() {
+    private val viewModelShowDialog = mutableStateOf(false)
+    val showDialog: State<Boolean> = viewModelShowDialog
+
+    private val viewModelDialogText = mutableStateOf("")
+    val dialogText: State<String> = viewModelDialogText
+
+    private val viewModelDialogTitle = mutableStateOf("")
+    val dialogTitle: State<String> = viewModelDialogTitle
+
+    fun showError(text: String, title: String = "Внимание") {
+        viewModelDialogText.value = text
+        viewModelDialogTitle.value = title
+        viewModelShowDialog.value = true
+    }
+
+    fun hideDialog() {
+        viewModelShowDialog.value = false
+    }
+
+    fun signUp(signUpRequest: SignUpRequest, context: Context) {
+        val sharedPreferences: SharedPreferences = context.getSharedPreferences(
+            "my_app_preferences",
+            Context.MODE_PRIVATE
+        )
+        viewModelScope.launch {
+            try {
+                val response = RetrofitInstance.userManagementService.signUp(signUpRequest)
+                if (response.isSuccessful) {
+                    response.body()?.let {
+                        sharedPreferences.edit().apply {
+                            putString("userEmail", signUpRequest.email)
+                            apply()
+                            showError("Удалось")
+                        }
+                    }
+                } else {
+                    val messageText : String = response.message().toString()
+                    showError("Не удалось зарегистрироваться: $messageText", title = "Ошибка")
+                }
+            }
+            catch (e: Exception) {
+                val errorText : String = e.message.toString()
+                showError("Произошла ошибка: $errorText", title = "Ошибка")
+            }
+        }
+    }
+}
