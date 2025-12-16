@@ -27,21 +27,20 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ShoeStoreTheme {
-                var currentScreen by remember { mutableStateOf("signup") }
+                var currentScreen by remember { mutableStateOf("signIn") }
                 when (currentScreen) {
-                    "signup" -> {
+                    "signUp" -> {
                         val viewModel = remember { SignUpViewModel() }
                         SignUpScreen(
                             viewModel = viewModel,
                             onSignUpSuccess = { currentScreen = "otpVerify" }
                         )
                     }
-    ё
                     "signIn" -> {
                         val viewModel = remember { SignInViewModel() }
                         SignInScreen(
                             viewModel = viewModel,
-                            onVerifyOTPSuccess = { currentScreen = "home" }
+                            onSignInSuccess = { currentScreen = "home" }
                         )
                     }
                     "otpVerify" -> {

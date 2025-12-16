@@ -1,6 +1,7 @@
 package com.example.shoestore.ui.screens
 
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -32,7 +33,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shoestore.R
+import com.example.shoestore.data.model.SignInRequest
 import com.example.shoestore.ui.components.AccentButton
+import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.viewmodel.SignInViewModel
@@ -100,19 +103,24 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
             .height(50.dp), text = stringResource(R.string.sign_in), onClick = {
             if(isValidEmail(email) &&
                 password.length >= 6) {
-                // sign in
-            } else {
-                // feedback
+                    viewModel.signIn(SignInRequest(email, password))
             }
         })
         Spacer(modifier = Modifier.weight(1f))
         Text(text = stringResource(R.string.new_user))
         Spacer(modifier = Modifier.height(45.dp))
     }
+    CustomAlertDialog(
+        show = viewModel.showDialog.value,
+        onDismiss = { viewModel.hideDialog() },
+        text = viewModel.dialogText.value,
+        title = viewModel.dialogTitle.value
+    )
 }
 
+@SuppressLint("ViewModelConstructorInComposable")
 @Preview
 @Composable
 private fun SignInScreenPreview() {
-    SignInScreen()
+    SignInScreen(viewModel = SignInViewModel(), onSignInSuccess = {})
 }
