@@ -45,7 +45,7 @@ fun WelcomeScreen(modifier: Modifier = Modifier) {
             )
         }
         Spacer(modifier = Modifier.weight(1f))
-        BlockButton(onClick = {}, text = "Начать", modifier = Modifier.fillMaxWidth().height(50.dp).padding(horizontal = 20.dp))
+        BlockButton(onClick = {}, text = stringResource(R.string.start), modifier = Modifier.fillMaxWidth().height(50.dp).padding(horizontal = 20.dp))
         Spacer(modifier = Modifier.weight(0.25f))
 
     }
