@@ -1,5 +1,6 @@
 package com.example.shoestore.ui.screens
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -18,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -33,20 +36,31 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shoestore.R
+import com.example.shoestore.data.model.SignUpRequest
 import com.example.shoestore.ui.components.AccentButton
 import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.CustomCheckbox
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.viewmodel.SignUpViewModel
+import androidx.compose.runtime.collectAsState
 
 @Composable
-fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel) {
+fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel, onSignUpSuccess: () -> Unit) {
     var userName by remember { mutableStateOf(value = "") }
     var email by remember { mutableStateOf(value = "") }
     var password by remember { mutableStateOf(value = "") }
     var checkBoxClicked by remember { mutableStateOf(value = false) }
     var isShowPassword by remember { mutableStateOf(value = false) }
+    val isSignUpSuccessful by viewModel.isSignUpSuccessful
+    val context = LocalContext.current
+
+    LaunchedEffect(isSignUpSuccessful) {
+        if (isSignUpSuccessful) {
+            onSignUpSuccess()
+            viewModel.resetSignUpState()
+        }
+    }
     Column(modifier = Modifier
         .fillMaxSize()
         .background(Color.White)
@@ -107,7 +121,7 @@ fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel) {
                 isValidEmail(email) &&
                 password.length >= 6 &&
                 checkBoxClicked) {
-                    // запрос к серверу
+                viewModel.signUp(SignUpRequest(email, password), context)
             } else {
                 viewModel.showError("Необходимо заполнить все поля валидными данными и подтвердить согласие на обработку данных")
             }
@@ -119,7 +133,8 @@ fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel) {
     CustomAlertDialog(
         show = viewModel.showDialog.value,
         onDismiss = { viewModel.hideDialog() },
-        text = viewModel.dialogText.value
+        text = viewModel.dialogText.value,
+        title = viewModel.dialogTitle.value
     )
 }
 
@@ -127,8 +142,9 @@ fun isValidEmail(email: String): Boolean {
     return android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()
 }
 
+@SuppressLint("ViewModelConstructorInComposable")
 @Preview
 @Composable
 private fun SignUpScreenPreview() {
-    SignUpScreen(viewModel = SignUpViewModel())
+    SignUpScreen(viewModel = SignUpViewModel(), onSignUpSuccess = {})
 }

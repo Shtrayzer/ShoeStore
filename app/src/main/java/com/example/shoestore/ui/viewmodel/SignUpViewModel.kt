@@ -6,6 +6,8 @@ import android.content.SharedPreferences
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.example.shoestore.data.RetrofitInstance
 import com.example.shoestore.data.model.SignUpRequest
@@ -27,8 +29,15 @@ class SignUpViewModel : ViewModel() {
         viewModelShowDialog.value = true
     }
 
+    private var viewModelIsSignUpSuccessful = mutableStateOf(false)
+    val isSignUpSuccessful: State<Boolean> = viewModelIsSignUpSuccessful
+
     fun hideDialog() {
         viewModelShowDialog.value = false
+    }
+
+    fun resetSignUpState() {
+        viewModelIsSignUpSuccessful.value = false
     }
 
     fun signUp(signUpRequest: SignUpRequest, context: Context) {
@@ -44,8 +53,8 @@ class SignUpViewModel : ViewModel() {
                         sharedPreferences.edit().apply {
                             putString("userEmail", signUpRequest.email)
                             apply()
-                            showError("Удалось")
                         }
+                        viewModelIsSignUpSuccessful.value = true
                     }
                 } else {
                     val messageText : String = response.message().toString()

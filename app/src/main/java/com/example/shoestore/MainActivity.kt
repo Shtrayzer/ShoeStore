@@ -6,8 +6,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.shoestore.ui.screens.SignInScreen
 import com.example.shoestore.ui.screens.SignUpScreen
 import com.example.shoestore.ui.theme.ShoeStoreTheme
 import com.example.shoestore.ui.viewmodel.SignUpViewModel
@@ -19,7 +24,18 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ShoeStoreTheme {
-                SignUpScreen(viewModel = signUpViewModel)
+                var currentScreen by remember { mutableStateOf("signup") }
+
+                when (currentScreen) {
+                    "signup" -> {
+                        val viewModel = remember { SignUpViewModel() }
+                        SignUpScreen(
+                            viewModel = viewModel,
+                            onSignUpSuccess = { currentScreen = "signIn" }
+                        )
+                    }
+                    "signIn" -> SignInScreen()
+                }
             }
         }
     }
