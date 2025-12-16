@@ -38,7 +38,13 @@ class SignInViewModel : ViewModel() {
         viewModelIsSignInSuccessful.value = false
     }
 
+    private val viewModelIsLoading = mutableStateOf(false)
+    val isLoading: State<Boolean> = viewModelIsLoading
+
     fun signIn(signInRequest: SignInRequest) {
+        if (viewModelIsLoading.value) return
+        viewModelIsLoading.value = true
+
         viewModelScope.launch {
             try {
                 val response = RetrofitInstance.userManagementService.signIn(signInRequest)
@@ -52,10 +58,11 @@ class SignInViewModel : ViewModel() {
                     else
                         showError("Должны быть заполнены все поля")
                 }
-            }
-            catch (e: Exception) {
+            } catch (e: Exception) {
                 val errorText : String = e.message.toString()
                 showError("Ошибка: $errorText", title = "Ошибка авторизации")
+            } finally {
+                viewModelIsLoading.value = false
             }
         }
     }

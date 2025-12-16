@@ -37,7 +37,14 @@ class SignUpViewModel : ViewModel() {
         viewModelIsSignUpSuccessful.value = false
     }
 
+    private val viewModelIsLoading = mutableStateOf(false)
+    val isLoading: State<Boolean> = viewModelIsLoading
+
     fun signUp(signUpRequest: SignUpRequest, context: Context) {
+        if (viewModelIsLoading.value) return
+
+        viewModelIsLoading.value = true
+
         val sharedPreferences: SharedPreferences = context.getSharedPreferences(
             "my_app_preferences",
             Context.MODE_PRIVATE
@@ -57,10 +64,11 @@ class SignUpViewModel : ViewModel() {
                     val messageText : String = response.message().toString()
                     showError("Не удалось зарегистрироваться: $messageText", title = "Ошибка")
                 }
-            }
-            catch (e: Exception) {
+            } catch (e: Exception) {
                 val errorText : String = e.message.toString()
                 showError("Произошла ошибка: $errorText", title = "Ошибка")
+            } finally {
+                viewModelIsLoading.value = false
             }
         }
     }

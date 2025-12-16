@@ -48,7 +48,7 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
     var password by remember { mutableStateOf(value = "") }
     var isShowPassword by remember { mutableStateOf(value = false) }
     val isSignInSuccessful by viewModel.isSignInSuccessful
-
+    val isLoading by viewModel.isLoading
     LaunchedEffect(isSignInSuccessful) {
         if (isSignInSuccessful) {
             onSignInSuccess()
@@ -134,6 +134,8 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
             modifier = Modifier.clickable {
                 toSignUpScreen()
             })
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(text = if (isLoading) "Загрузка..." else "", color = CustomColors.hint)
         Spacer(modifier = Modifier.height(45.dp))
     }
     CustomAlertDialog(

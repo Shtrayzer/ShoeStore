@@ -72,7 +72,7 @@ class MainActivity : ComponentActivity() {
                     }
 
                     composable("home") {
-//                        Home(onBack = { navController.popBackStack() })
+                        Home()
                     }
                 }
             }

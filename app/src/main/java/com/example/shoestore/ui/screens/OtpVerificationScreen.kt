@@ -62,7 +62,7 @@ fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPVie
     var isTimerRunning by remember { mutableStateOf(true) }
     val context = LocalContext.current
     val focusRequesters = remember { List(6) { FocusRequester() } }
-
+    val isLoading by viewModel.isLoading
     val sharedPreferences: SharedPreferences = context.getSharedPreferences(
         "my_app_preferences",
         Context.MODE_PRIVATE
@@ -236,7 +236,8 @@ fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPVie
                 Text("Отправить код повторно")
             }
         }
-
+        Spacer(modifier = Modifier.height(16.dp))
+        Text(text = if (isLoading) "Загрузка..." else "", color = CustomColors.hint)
         Spacer(modifier = Modifier.weight(1f))
     }
     CustomAlertDialog(

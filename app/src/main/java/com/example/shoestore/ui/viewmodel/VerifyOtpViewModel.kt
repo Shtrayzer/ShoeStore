@@ -42,7 +42,12 @@ class VerifyOTPViewModel : ViewModel() {
         viewModelIsVerifyOTPSuccessful.value = false
     }
 
+    private val viewModelIsLoading = mutableStateOf(false)
+    val isLoading: State<Boolean> = viewModelIsLoading
     fun verifyOTP(verifyOtpRequest: VerifyOtpRequest) {
+        if (viewModelIsLoading.value) return
+
+        viewModelIsLoading.value = true
         viewModelScope.launch {
             try {
                 val response = RetrofitInstance.userManagementService.verifyOTP(verifyOtpRequest)
@@ -53,10 +58,11 @@ class VerifyOTPViewModel : ViewModel() {
                 } else {
                     showError("Некорректный код OTP", title = "Ошибка OTP")
                 }
-            }
-            catch (e: Exception) {
+            } catch (e: Exception) {
                 val errorText : String = e.message.toString()
                 showError("Произошла ошибка: $errorText", title = "Ошибка OTP")
+            } finally {
+                viewModelIsLoading.value = false
             }
         }
     }
@@ -72,10 +78,11 @@ class VerifyOTPViewModel : ViewModel() {
                 } else {
                     showError("Не удалось отправить новый код OTP", title = "Ошибка OTP")
                 }
-            }
-            catch (e: Exception) {
+            } catch (e: Exception) {
                 val errorText : String = e.message.toString()
                 showError("Произошла ошибка: $errorText", title = "Ошибка OTP")
+            } finally {
+                viewModelIsLoading.value = false
             }
         }
     }
