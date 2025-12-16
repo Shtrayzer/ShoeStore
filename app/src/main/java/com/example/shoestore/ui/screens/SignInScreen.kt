@@ -1,15 +1,116 @@
 package com.example.shoestore.ui.screens
 
 
+import android.text.Layout
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.shoestore.R
+import com.example.shoestore.data.model.SignUpRequest
+import com.example.shoestore.ui.components.AccentButton
+import com.example.shoestore.ui.components.CustomAlertDialog
+import com.example.shoestore.ui.components.CustomCheckbox
+import com.example.shoestore.ui.components.CustomTextField
+import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.viewmodel.SignUpViewModel
 
 @Composable
 fun SignInScreen(modifier: Modifier = Modifier) {
-    Text(text = "sign in screen")
+    var email by remember { mutableStateOf(value = "") }
+    var password by remember { mutableStateOf(value = "") }
+    var isShowPassword by remember { mutableStateOf(value = false) }
+
+
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .background(Color.White)
+        .padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(modifier = Modifier.weight(1f))
+        Text(text = stringResource(R.string.hello_again), fontSize = 32.sp)
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(text = stringResource(R.string.fill_details), fontSize = 16.sp, color = CustomColors.hint)
+        Spacer(modifier = Modifier.weight(0.25f))
+        Column {
+            Text(text = stringResource(R.string.email), fontSize = 16.sp)
+            CustomTextField(modifier = Modifier.fillMaxWidth(), value = email, onValueChange = {email = it}, placeholderText = "xyz@gmail.com")
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Column {
+            Text(text = stringResource(R.string.password), fontSize = 16.sp)
+            TextField(
+                modifier = Modifier.fillMaxWidth(),
+                value = password,
+                onValueChange = {password = it},
+                shape = RoundedCornerShape(14.dp),
+                colors = TextFieldDefaults.colors(
+                    unfocusedContainerColor = CustomColors.background,
+                    focusedContainerColor = CustomColors.background,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent
+                ),
+                visualTransformation = if(isShowPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                placeholder = { Text(text = "••••••••", color = CustomColors.hint) },
+                trailingIcon = {
+                    Icon(
+                        painter = if(isShowPassword) painterResource(R.drawable.eye_open) else painterResource(R.drawable.eye_close),
+                        contentDescription = "An eye",
+                        modifier = Modifier.clickable {
+                            isShowPassword = !isShowPassword
+                        })
+                }
+            )
+        }
+        Spacer(modifier = Modifier.height(14.dp))
+        Box(contentAlignment = Alignment.CenterEnd, modifier = Modifier.fillMaxWidth()) {
+            Text(text = stringResource(R.string.recovery_password), fontSize = 16.sp, color = CustomColors.hint)
+        }
+        Spacer(modifier = Modifier.height(24.dp))
+        AccentButton(modifier = Modifier
+            .fillMaxWidth()
+            .height(50.dp), text = stringResource(R.string.sign_in), onClick = {
+            if(isValidEmail(email) &&
+                password.length >= 6) {
+                // sign in
+            } else {
+                // feedback
+            }
+        })
+        Spacer(modifier = Modifier.weight(1f))
+        Text(text = stringResource(R.string.new_user))
+        Spacer(modifier = Modifier.height(45.dp))
+    }
 }
 
 @Preview
