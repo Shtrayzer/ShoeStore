@@ -4,14 +4,25 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.myapplication.ui.viewModel.VerifyOTPViewModel
+import com.example.shoestore.ui.screens.Home
+import com.example.shoestore.ui.screens.OtpVerificationScreen
+import com.example.shoestore.ui.screens.SignInScreen
+import com.example.shoestore.ui.screens.SignUpScreen
 import com.example.shoestore.ui.theme.ShoeStoreTheme
+import com.example.shoestore.ui.viewmodel.SignInViewModel
+import com.example.shoestore.ui.viewmodel.SignUpViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,11 +30,50 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ShoeStoreTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                val navController = rememberNavController()
+
+                androidx.activity.compose.BackHandler {
+                    if (!navController.popBackStack()) {
+                        finish()
+                    }
+                }
+
+                NavHost(
+                    navController = navController,
+                    startDestination = "signUp"
+                ) {
+                    composable("signUp") {
+                        val viewModel = remember { SignUpViewModel() }
+                        SignUpScreen(
+                            viewModel = viewModel,
+                            onSignUpSuccess = { navController.navigate("otpVerify") },
+                            toSignInScreen = { navController.navigate("signIn") },
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable("signIn") {
+                        val viewModel = remember { SignInViewModel() }
+                        SignInScreen(
+                            viewModel = viewModel,
+                            onSignInSuccess = { navController.navigate("home") },
+                            toSignUpScreen = { navController.navigate("signUp") },
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable("otpVerify") {
+                        val viewModel = remember { VerifyOTPViewModel() }
+                        OtpVerificationScreen(
+                            viewModel = viewModel,
+                            onVerifyOTPSuccess = { navController.navigate("home") },
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable("home") {
+                        Home()
+                    }
                 }
             }
         }
