@@ -20,9 +20,12 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.shoestore.ui.theme.CustomColors
 
 @Composable
@@ -31,13 +34,21 @@ fun OtpTextField(
     value: String,
     onValueChange: (String) -> Unit
 ) {
-    OutlinedTextField(
+    TextField(
         modifier = modifier
             .width(46.dp)
             .height(99.dp),
-        colors = OutlinedTextFieldDefaults.colors(
+        colors = TextFieldDefaults.colors(
             unfocusedContainerColor = CustomColors.background,
-            focusedContainerColor = CustomColors.background
+            focusedContainerColor = CustomColors.background,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent
+        ),
+        singleLine = true,
+        textStyle = androidx.compose.material3.LocalTextStyle.current.copy(
+            textAlign = TextAlign.Center,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Medium
         ),
         value = value,
         onValueChange = onValueChange,
