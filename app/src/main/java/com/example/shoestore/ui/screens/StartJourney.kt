@@ -39,7 +39,7 @@ fun StartJourney(modifier: Modifier = Modifier) {
         Box(modifier = Modifier.fillMaxWidth().weight(2f)) {
             Image(
                 painter = painterResource(R.drawable.sneakers_image1),
-                contentDescription = "foot",
+                contentDescription = "sneakers",
                 modifier = Modifier.fillMaxSize()
             )
         }
