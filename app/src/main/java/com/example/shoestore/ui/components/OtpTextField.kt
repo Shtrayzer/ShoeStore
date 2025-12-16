@@ -39,10 +39,11 @@ fun OtpTextField(
             .width(46.dp)
             .height(99.dp),
         colors = TextFieldDefaults.colors(
-            unfocusedContainerColor = CustomColors.background,
             focusedContainerColor = CustomColors.background,
-            focusedIndicatorColor = Color.Transparent,
-            unfocusedIndicatorColor = Color.Transparent
+            unfocusedContainerColor = CustomColors.background,
+            focusedIndicatorColor = CustomColors.accent,
+            unfocusedIndicatorColor = Color.Transparent,
+            disabledIndicatorColor = Color.Transparent
         ),
         singleLine = true,
         textStyle = androidx.compose.material3.LocalTextStyle.current.copy(
