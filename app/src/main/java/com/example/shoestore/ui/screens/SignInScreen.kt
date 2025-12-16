@@ -2,6 +2,7 @@ package com.example.shoestore.ui.screens
 
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -41,7 +43,7 @@ import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.viewmodel.SignInViewModel
 
 @Composable
-fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSignInSuccess: () -> Unit) {
+fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSignInSuccess: () -> Unit, toSignUpScreen: () -> Unit, onBack: () -> Unit) {
     var email by remember { mutableStateOf(value = "") }
     var password by remember { mutableStateOf(value = "") }
     var isShowPassword by remember { mutableStateOf(value = false) }
@@ -58,7 +60,28 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
         .fillMaxSize()
         .background(Color.White)
         .padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(24.dp))
+        Box(modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = modifier
+                    .size(40.dp)
+                    .background(
+                        color = CustomColors.background,
+                        shape = RoundedCornerShape(50)
+                    )
+                    .clickable { onBack() },
+                contentAlignment = Alignment.Center
+
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.back),
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                    alpha = 1f
+                )
+            }
+        }
+        Spacer(modifier = Modifier.weight(0.5f))
         Text(text = stringResource(R.string.hello_again), fontSize = 32.sp)
         Spacer(modifier = Modifier.height(8.dp))
         Text(text = stringResource(R.string.fill_details), fontSize = 16.sp, color = CustomColors.hint)
@@ -107,7 +130,10 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
             }
         })
         Spacer(modifier = Modifier.weight(1f))
-        Text(text = stringResource(R.string.new_user))
+        Text(text = stringResource(R.string.new_user),
+            modifier = Modifier.clickable {
+                toSignUpScreen()
+            })
         Spacer(modifier = Modifier.height(45.dp))
     }
     CustomAlertDialog(
@@ -122,5 +148,5 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
 @Preview
 @Composable
 private fun SignInScreenPreview() {
-    SignInScreen(viewModel = SignInViewModel(), onSignInSuccess = {})
+    SignInScreen(viewModel = SignInViewModel(), onSignInSuccess = {}, toSignUpScreen = {}, onBack = {})
 }

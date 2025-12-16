@@ -12,6 +12,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.myapplication.ui.viewModel.VerifyOTPViewModel
 import com.example.shoestore.ui.screens.Home
 import com.example.shoestore.ui.screens.OtpVerificationScreen
@@ -27,31 +30,50 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ShoeStoreTheme {
-                var currentScreen by remember { mutableStateOf("signUp") }
-                when (currentScreen) {
-                    "signUp" -> {
+                val navController = rememberNavController()
+
+                androidx.activity.compose.BackHandler {
+                    if (!navController.popBackStack()) {
+                        finish()
+                    }
+                }
+
+                NavHost(
+                    navController = navController,
+                    startDestination = "signUp"
+                ) {
+                    composable("signUp") {
                         val viewModel = remember { SignUpViewModel() }
                         SignUpScreen(
                             viewModel = viewModel,
-                            onSignUpSuccess = { currentScreen = "otpVerify" }
-                        )
-                    }
-                    "signIn" -> {
-                        val viewModel = remember { SignInViewModel() }
-                        SignInScreen(
-                            viewModel = viewModel,
-                            onSignInSuccess = { currentScreen = "home" }
-                        )
-                    }
-                    "otpVerify" -> {
-                        val viewModel = remember { VerifyOTPViewModel() }
-                        OtpVerificationScreen(
-                            viewModel = viewModel,
-                            onVerifyOTPSuccess = { currentScreen = "home" }
+                            onSignUpSuccess = { navController.navigate("otpVerify") },
+                            toSignInScreen = { navController.navigate("signIn") },
+                            onBack = { navController.popBackStack() }
                         )
                     }
 
-                    "home" -> Home()
+                    composable("signIn") {
+                        val viewModel = remember { SignInViewModel() }
+                        SignInScreen(
+                            viewModel = viewModel,
+                            onSignInSuccess = { navController.navigate("home") },
+                            toSignUpScreen = { navController.navigate("signUp") },
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable("otpVerify") {
+                        val viewModel = remember { VerifyOTPViewModel() }
+                        OtpVerificationScreen(
+                            viewModel = viewModel,
+                            onVerifyOTPSuccess = { navController.navigate("home") },
+                            onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable("home") {
+//                        Home(onBack = { navController.popBackStack() })
+                    }
                 }
             }
         }

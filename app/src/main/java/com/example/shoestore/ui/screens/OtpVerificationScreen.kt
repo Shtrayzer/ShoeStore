@@ -4,7 +4,9 @@ package com.example.shoestore.ui.screens
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +16,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -28,6 +32,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -44,7 +49,7 @@ import com.example.shoestore.ui.theme.CustomColors
 import kotlinx.coroutines.delay
 
 @Composable
-fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPViewModel, onVerifyOTPSuccess: () -> Unit) {
+fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPViewModel, onVerifyOTPSuccess: () -> Unit, onBack: () -> Unit) {
     var cardInput1 by remember { mutableStateOf(value = "") }
     var cardInput2 by remember { mutableStateOf(value = "") }
     var cardInput3 by remember { mutableStateOf(value = "") }
@@ -91,7 +96,28 @@ fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPVie
         .fillMaxSize()
         .background(Color.White)
         .padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(24.dp))
+        Box(modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = modifier
+                    .size(40.dp)
+                    .background(
+                        color = CustomColors.background,
+                        shape = RoundedCornerShape(50)
+                    )
+                    .clickable { onBack() },
+                contentAlignment = Alignment.Center
+
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.back),
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                    alpha = 1f
+                )
+            }
+        }
+        Spacer(modifier = Modifier.weight(0.5f))
         Text(text = stringResource(R.string.otp_verification), fontSize = 32.sp)
         Spacer(modifier = Modifier.height(8.dp))
         Text(text = stringResource(R.string.check_code_verification), fontSize = 16.sp, color = CustomColors.hint, textAlign = TextAlign.Center)
@@ -227,6 +253,7 @@ fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPVie
 private fun OtpVerificationScreenPreview() {
     OtpVerificationScreen(
         viewModel = VerifyOTPViewModel(),
-        onVerifyOTPSuccess = {}
+        onVerifyOTPSuccess = {},
+        onBack = {}
     )
 }

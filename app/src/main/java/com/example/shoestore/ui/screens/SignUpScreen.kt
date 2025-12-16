@@ -1,6 +1,7 @@
 package com.example.shoestore.ui.screens
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -14,7 +15,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -45,7 +48,7 @@ import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.viewmodel.SignUpViewModel
 
 @Composable
-fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel, onSignUpSuccess: () -> Unit) {
+fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel, onSignUpSuccess: () -> Unit, toSignInScreen: () -> Unit, onBack: () -> Unit) {
     var userName by remember { mutableStateOf(value = "") }
     var email by remember { mutableStateOf(value = "") }
     var password by remember { mutableStateOf(value = "") }
@@ -64,7 +67,28 @@ fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel, onSi
         .fillMaxSize()
         .background(Color.White)
         .padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(24.dp))
+        Box(modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = modifier
+                    .size(40.dp)
+                    .background(
+                        color = CustomColors.background,
+                        shape = RoundedCornerShape(50)
+                    )
+                    .clickable { onBack() },
+                    contentAlignment = Alignment.Center
+
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.back),
+                    contentDescription = null,
+                    modifier = Modifier.size(20.dp),
+                    alpha = 1f
+                )
+            }
+        }
+        Spacer(modifier = Modifier.weight(0.5f))
         Text(text = stringResource(R.string.register_account), fontSize = 32.sp)
         Spacer(modifier = Modifier.height(8.dp))
         Text(text = stringResource(R.string.fill_details), fontSize = 16.sp, color = CustomColors.hint)
@@ -126,7 +150,10 @@ fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel, onSi
             }
         }, enabled = checkBoxClicked)
         Spacer(modifier = Modifier.weight(1f))
-        Text(text = stringResource(R.string.have_account))
+        Text(text = stringResource(R.string.have_account), modifier = Modifier
+            .clickable {
+                toSignInScreen()
+            })
         Spacer(modifier = Modifier.height(45.dp))
     }
     CustomAlertDialog(
@@ -145,5 +172,5 @@ fun isValidEmail(email: String): Boolean {
 @Preview
 @Composable
 private fun SignUpScreenPreview() {
-    SignUpScreen(viewModel = SignUpViewModel(), onSignUpSuccess = {})
+    SignUpScreen(viewModel = SignUpViewModel(), onSignUpSuccess = {}, toSignInScreen = {}, onBack = {})
 }
