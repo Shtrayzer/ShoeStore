@@ -1,0 +1,62 @@
+package com.example.shoestore.ui.viewmodel
+
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.ViewModel
+import androidx.compose.runtime.State
+import androidx.lifecycle.viewModelScope
+import com.example.shoestore.data.RetrofitInstance
+import com.example.shoestore.data.model.SignInRequest
+import com.example.shoestore.data.model.SignUpRequest
+import kotlinx.coroutines.launch
+
+class SignInViewModel : ViewModel() {
+    private val viewModelShowDialog = mutableStateOf(false)
+    val showDialog: State<Boolean> = viewModelShowDialog
+
+    private val viewModelDialogText = mutableStateOf("")
+    val dialogText: State<String> = viewModelDialogText
+
+    private val viewModelDialogTitle = mutableStateOf("")
+    val dialogTitle: State<String> = viewModelDialogTitle
+
+    fun showError(text: String, title: String = "Внимание") {
+        viewModelDialogText.value = text
+        viewModelDialogTitle.value = title
+        viewModelShowDialog.value = true
+    }
+
+    private var viewModelIsSignInSuccessful = mutableStateOf(false)
+    val isSignInSuccessful: State<Boolean> = viewModelIsSignInSuccessful
+
+    fun hideDialog() {
+        viewModelShowDialog.value = false
+    }
+
+    fun resetSignInState() {
+        viewModelIsSignInSuccessful.value = false
+    }
+
+    fun signIn(signInRequest: SignInRequest) {
+        viewModelScope.launch {
+            try {
+                val response = RetrofitInstance.userManagementService.signIn(signInRequest)
+                if (response.isSuccessful) {
+                    response.body()?.let {
+                        viewModelIsSignInSuccessful.value = true
+                    }
+                } else {
+                    if(signInRequest.email.isNotEmpty() && signInRequest.password.isNotEmpty())
+                        showError("Введены некорректные данные пользователя! Попробуйте ещё разочек", title = "Ошибка")
+                    else
+                        showError("Должны быть заполнены все поля")
+                }
+            }
+            catch (e: Exception) {
+                val errorText : String = e.message.toString()
+                showError("Ошибка: $errorText", title = "Ошибка авторизации")
+            }
+        }
+    }
+}

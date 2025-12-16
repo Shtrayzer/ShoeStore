@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -34,13 +35,21 @@ import com.example.shoestore.R
 import com.example.shoestore.ui.components.AccentButton
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
+import com.example.shoestore.ui.viewmodel.SignInViewModel
 
 @Composable
-fun SignInScreen(modifier: Modifier = Modifier) {
+fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSignInSuccess: () -> Unit) {
     var email by remember { mutableStateOf(value = "") }
     var password by remember { mutableStateOf(value = "") }
     var isShowPassword by remember { mutableStateOf(value = false) }
+    val isSignInSuccessful by viewModel.isSignInSuccessful
 
+    LaunchedEffect(isSignInSuccessful) {
+        if (isSignInSuccessful) {
+            onSignInSuccess()
+            viewModel.resetSignInState()
+        }
+    }
 
     Column(modifier = Modifier
         .fillMaxSize()

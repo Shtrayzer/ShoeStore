@@ -18,6 +18,7 @@ import com.example.shoestore.ui.screens.OtpVerificationScreen
 import com.example.shoestore.ui.screens.SignInScreen
 import com.example.shoestore.ui.screens.SignUpScreen
 import com.example.shoestore.ui.theme.ShoeStoreTheme
+import com.example.shoestore.ui.viewmodel.SignInViewModel
 import com.example.shoestore.ui.viewmodel.SignUpViewModel
 
 class MainActivity : ComponentActivity() {
@@ -35,8 +36,14 @@ class MainActivity : ComponentActivity() {
                             onSignUpSuccess = { currentScreen = "otpVerify" }
                         )
                     }
-
-                    "signIn" -> SignInScreen()
+    ё
+                    "signIn" -> {
+                        val viewModel = remember { SignInViewModel() }
+                        SignInScreen(
+                            viewModel = viewModel,
+                            onVerifyOTPSuccess = { currentScreen = "home" }
+                        )
+                    }
                     "otpVerify" -> {
                         val viewModel = remember { VerifyOTPViewModel() }
                         OtpVerificationScreen(
