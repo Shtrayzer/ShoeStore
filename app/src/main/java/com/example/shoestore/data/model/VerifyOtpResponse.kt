@@ -1,2 +1,5 @@
-package com.example.shoestore.data.model
+package com.example.myapplication.data.model
 
+data class VerifyOtpResponse(
+    val access_token : String
+)

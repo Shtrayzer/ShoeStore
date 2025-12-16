@@ -1,10 +1,10 @@
 package com.example.shoestore.ui.screens
 
 
-import android.graphics.Paint
-import android.text.Layout
+import android.annotation.SuppressLint
+import android.content.Context
+import android.content.SharedPreferences
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,15 +14,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TextField
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,42 +28,40 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.myapplication.data.model.VerifyOtpRequest
+import com.example.myapplication.ui.viewModel.VerifyOTPViewModel
 import com.example.shoestore.R
-import com.example.shoestore.data.model.SignUpRequest
-import com.example.shoestore.ui.components.AccentButton
 import com.example.shoestore.ui.components.CustomAlertDialog
-import com.example.shoestore.ui.components.CustomCheckbox
-import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.components.OtpTextField
 import com.example.shoestore.ui.theme.CustomColors
-import com.example.shoestore.ui.viewmodel.SignUpViewModel
 import kotlinx.coroutines.delay
 
 @Composable
-fun OtpVerificationScreen(modifier: Modifier = Modifier) {
+fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPViewModel, onVerifyOTPSuccess: () -> Unit) {
     var cardInput1 by remember { mutableStateOf(value = "") }
     var cardInput2 by remember { mutableStateOf(value = "") }
     var cardInput3 by remember { mutableStateOf(value = "") }
     var cardInput4 by remember { mutableStateOf(value = "") }
     var cardInput5 by remember { mutableStateOf(value = "") }
     var cardInput6 by remember { mutableStateOf(value = "") }
-
+    val isVerifiedSuccessful by viewModel.isVerifiedSuccessful
     var otpCode by remember { mutableStateOf("") }
-
     var remainingSeconds by remember { mutableStateOf(30) }
     var isTimerRunning by remember { mutableStateOf(true) }
-
+    val context = LocalContext.current
     val focusRequesters = remember { List(6) { FocusRequester() } }
+
+    val sharedPreferences: SharedPreferences = context.getSharedPreferences(
+        "my_app_preferences",
+        Context.MODE_PRIVATE
+    )
+    val userEmail = sharedPreferences.getString("userEmail", "Guest")
 
     LaunchedEffect(key1 = isTimerRunning) {
         if (isTimerRunning && remainingSeconds > 0) {
@@ -84,8 +75,14 @@ fun OtpVerificationScreen(modifier: Modifier = Modifier) {
 
     LaunchedEffect(otpCode) {
         if (otpCode.length == 6) {
-            println("OTP готов: $otpCode")
-            // Здесь ваша логика (например, отправка на сервер)
+            viewModel.verifyOTP(VerifyOtpRequest("email",userEmail.toString(), otpCode))
+        }
+    }
+
+    LaunchedEffect(isVerifiedSuccessful) {
+        if (isVerifiedSuccessful) {
+            onVerifyOTPSuccess()
+            viewModel.resetVerifyOTPState()
         }
     }
 
@@ -214,10 +211,20 @@ fun OtpVerificationScreen(modifier: Modifier = Modifier) {
 
         Spacer(modifier = Modifier.weight(1f))
     }
+    CustomAlertDialog(
+        show = viewModel.showDialog.value,
+        onDismiss = { viewModel.hideDialog() },
+        text = viewModel.dialogText.value,
+        title = viewModel.dialogTitle.value
+    )
 }
 
+@SuppressLint("ViewModelConstructorInComposable")
 @Preview
 @Composable
 private fun OtpVerificationScreenPreview() {
-    OtpVerificationScreen()
+    OtpVerificationScreen(
+        viewModel = VerifyOTPViewModel(),
+        onVerifyOTPSuccess = {}
+    )
 }

@@ -42,7 +42,7 @@ fun OtpTextField(
         value = value,
         onValueChange = onValueChange,
         shape = RoundedCornerShape(12.dp),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)  // Подсказка системе
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
     )
 }
 

@@ -1,5 +1,7 @@
 package com.example.shoestore.data.service
 
+import com.example.myapplication.data.model.VerifyOtpRequest
+import com.example.myapplication.data.model.VerifyOtpResponse
 import com.example.shoestore.data.model.SignUpRequest
 import com.example.shoestore.data.model.SignUpResponse
 import retrofit2.Response
@@ -15,5 +17,8 @@ interface UserManagementService {
     @POST(value = "auth/v1/signup")
     suspend fun signUp(@Body signUpRequest: SignUpRequest) : Response<SignUpResponse>
 
+    @Headers("apikey: $API_KEY")
+    @POST(value = "/auth/v1/verify")
+    suspend fun verifyOTP(@Body verifyOtp: VerifyOtpRequest) : Response<VerifyOtpResponse>
 }
 

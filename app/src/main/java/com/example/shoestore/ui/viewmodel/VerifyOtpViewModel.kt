@@ -1,0 +1,62 @@
+package com.example.myapplication.ui.viewModel
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.util.Log
+import android.widget.Toast
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavController
+import com.example.shoestore.data.RetrofitInstance
+import com.example.shoestore.data.model.SignUpRequest
+import com.example.myapplication.data.model.VerifyOtpRequest
+import kotlinx.coroutines.launch
+
+class VerifyOTPViewModel : ViewModel() {
+    private val viewModelShowDialog = mutableStateOf(false)
+    val showDialog: State<Boolean> = viewModelShowDialog
+
+    private val viewModelDialogText = mutableStateOf("")
+    val dialogText: State<String> = viewModelDialogText
+
+    private val viewModelDialogTitle = mutableStateOf("")
+    val dialogTitle: State<String> = viewModelDialogTitle
+
+    fun showError(text: String, title: String = "Внимание") {
+        viewModelDialogText.value = text
+        viewModelDialogTitle.value = title
+        viewModelShowDialog.value = true
+    }
+
+    private var viewModelIsVerifyOTPSuccessful = mutableStateOf(false)
+    val isVerifiedSuccessful: State<Boolean> = viewModelIsVerifyOTPSuccessful
+
+    fun hideDialog() {
+        viewModelShowDialog.value = false
+    }
+
+    fun resetVerifyOTPState() {
+        viewModelIsVerifyOTPSuccessful.value = false
+    }
+
+    fun verifyOTP(verifyOtpRequest: VerifyOtpRequest) {
+        viewModelScope.launch {
+            try {
+                val response = RetrofitInstance.userManagementService.verifyOTP(verifyOtpRequest)
+                if (response.isSuccessful) {
+                    response.body()?.let {
+                        viewModelIsVerifyOTPSuccessful.value = true
+                    }
+                } else {
+                    showError("Некорректный код OTP", title = "Ошибка OTP")
+                }
+            }
+            catch (e: Exception) {
+                val errorText : String = e.message.toString()
+                showError("Произошла ошибка: $errorText", title = "Ошибка OTP")
+            }
+        }
+    }
+}

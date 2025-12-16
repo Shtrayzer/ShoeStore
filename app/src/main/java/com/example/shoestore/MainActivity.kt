@@ -12,6 +12,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.myapplication.ui.viewModel.VerifyOTPViewModel
+import com.example.shoestore.ui.screens.Home
+import com.example.shoestore.ui.screens.OtpVerificationScreen
 import com.example.shoestore.ui.screens.SignInScreen
 import com.example.shoestore.ui.screens.SignUpScreen
 import com.example.shoestore.ui.theme.ShoeStoreTheme
@@ -19,22 +22,30 @@ import com.example.shoestore.ui.viewmodel.SignUpViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        val signUpViewModel: SignUpViewModel = SignUpViewModel()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             ShoeStoreTheme {
                 var currentScreen by remember { mutableStateOf("signup") }
-
                 when (currentScreen) {
                     "signup" -> {
                         val viewModel = remember { SignUpViewModel() }
                         SignUpScreen(
                             viewModel = viewModel,
-                            onSignUpSuccess = { currentScreen = "signIn" }
+                            onSignUpSuccess = { currentScreen = "otpVerify" }
                         )
                     }
+
                     "signIn" -> SignInScreen()
+                    "otpVerify" -> {
+                        val viewModel = remember { VerifyOTPViewModel() }
+                        OtpVerificationScreen(
+                            viewModel = viewModel,
+                            onVerifyOTPSuccess = { currentScreen = "home" }
+                        )
+                    }
+
+                    "home" -> Home()
                 }
             }
         }

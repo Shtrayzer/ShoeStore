@@ -43,7 +43,6 @@ import com.example.shoestore.ui.components.CustomCheckbox
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.viewmodel.SignUpViewModel
-import androidx.compose.runtime.collectAsState
 
 @Composable
 fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel, onSignUpSuccess: () -> Unit) {

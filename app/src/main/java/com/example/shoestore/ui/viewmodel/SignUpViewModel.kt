@@ -1,13 +1,10 @@
 package com.example.shoestore.ui.viewmodel
 
-import android.R
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.compose.runtime.State
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
 import com.example.shoestore.data.RetrofitInstance
 import com.example.shoestore.data.model.SignUpRequest
