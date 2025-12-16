@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ShoeStoreTheme {
-                var currentScreen by remember { mutableStateOf("signIn") }
+                var currentScreen by remember { mutableStateOf("signUp") }
                 when (currentScreen) {
                     "signUp" -> {
                         val viewModel = remember { SignUpViewModel() }

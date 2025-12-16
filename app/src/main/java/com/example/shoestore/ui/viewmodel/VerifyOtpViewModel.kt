@@ -12,6 +12,7 @@ import androidx.navigation.NavController
 import com.example.shoestore.data.RetrofitInstance
 import com.example.shoestore.data.model.SignUpRequest
 import com.example.myapplication.data.model.VerifyOtpRequest
+import com.example.shoestore.data.model.ResendOTPRequest
 import kotlinx.coroutines.launch
 
 class VerifyOTPViewModel : ViewModel() {
@@ -51,6 +52,25 @@ class VerifyOTPViewModel : ViewModel() {
                     }
                 } else {
                     showError("Некорректный код OTP", title = "Ошибка OTP")
+                }
+            }
+            catch (e: Exception) {
+                val errorText : String = e.message.toString()
+                showError("Произошла ошибка: $errorText", title = "Ошибка OTP")
+            }
+        }
+    }
+
+    fun resendOTP(resendOTPRequest: ResendOTPRequest) {
+        viewModelScope.launch {
+            try {
+                val response = RetrofitInstance.userManagementService.resendOTP(resendOTPRequest)
+                if (response.isSuccessful) {
+                    response.body()?.let {
+                        // maybe feedback
+                    }
+                } else {
+                    showError("Не удалось отправить новый код OTP", title = "Ошибка OTP")
                 }
             }
             catch (e: Exception) {

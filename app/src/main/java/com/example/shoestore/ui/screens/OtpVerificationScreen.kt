@@ -37,6 +37,7 @@ import androidx.compose.ui.unit.sp
 import com.example.myapplication.data.model.VerifyOtpRequest
 import com.example.myapplication.ui.viewModel.VerifyOTPViewModel
 import com.example.shoestore.R
+import com.example.shoestore.data.model.ResendOTPRequest
 import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.OtpTextField
 import com.example.shoestore.ui.theme.CustomColors
@@ -203,6 +204,7 @@ fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPVie
                     cardInput4 = ""
                     cardInput5 = ""
                     cardInput6 = ""
+                    viewModel.resendOTP(ResendOTPRequest(userEmail.toString(), "signup"))
                 }
             ) {
                 Text("Отправить код повторно")

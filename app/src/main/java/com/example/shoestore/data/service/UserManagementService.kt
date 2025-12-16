@@ -2,6 +2,7 @@ package com.example.shoestore.data.service
 
 import com.example.myapplication.data.model.VerifyOtpRequest
 import com.example.myapplication.data.model.VerifyOtpResponse
+import com.example.shoestore.data.model.ResendOTPRequest
 import com.example.shoestore.data.model.SignInRequest
 import com.example.shoestore.data.model.SignInResponse
 import com.example.shoestore.data.model.SignUpRequest
@@ -26,5 +27,11 @@ interface UserManagementService {
     @Headers("apikey: $API_KEY")
     @POST(value = "auth/v1/token?grant_type=password")
     suspend fun signIn(@Body signInRequest: SignInRequest) : Response<SignInResponse>
+
+
+    @Headers("apikey: $API_KEY")
+    @POST(value = "auth/v1/resend")
+    suspend fun resendOTP(@Body resendOTPRequest: ResendOTPRequest) : Response<Unit>
+
 }
 
