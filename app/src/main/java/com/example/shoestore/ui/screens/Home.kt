@@ -6,8 +6,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,6 +17,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.IconButton
@@ -42,8 +46,16 @@ import com.example.shoestore.ui.theme.TypographyApplication
 @Composable
 fun Home(modifier: Modifier = Modifier) {
     var search by remember { mutableStateOf(value = "") }
-    Column(modifier = Modifier.fillMaxSize().padding(10.dp)) {
+    var categories =
+        listOf<String>(stringResource(R.string.see_all), "Outdoor", "Tennis", "Running")
+    var selectedCategory by remember { mutableStateOf(0) }
+    Column(
+        modifier = Modifier.fillMaxSize().padding(10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Spacer(modifier = Modifier.height(25.dp))
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Spacer(modifier = Modifier.width(20.dp))
             Image(
                 painter = painterResource(R.drawable.clock_1),
                 contentDescription = null,
@@ -51,7 +63,10 @@ fun Home(modifier: Modifier = Modifier) {
                 alpha = 1f
             )
             Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                Text(text = stringResource(R.string.explore), style = TypographyApplication.headingRegular32)
+                Text(
+                    text = stringResource(R.string.explore),
+                    style = TypographyApplication.headingRegular32
+                )
             }
             Box(
                 modifier = modifier
@@ -70,12 +85,17 @@ fun Home(modifier: Modifier = Modifier) {
                     alpha = 1f
                 )
             }
+            Spacer(modifier = Modifier.width(20.dp))
         }
         Spacer(modifier = Modifier.height(21.dp))
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Spacer(modifier = Modifier.weight(1f))
-            CustomTextSearchField(value = search, onValueChange = {search = it}, placeholderText = stringResource(R.string.looking_for_shoes))
-            Spacer(modifier = Modifier.weight(1f))
+            CustomTextSearchField(
+                value = search,
+                onValueChange = { search = it },
+                placeholderText = stringResource(R.string.looking_for_shoes)
+            )
+            Spacer(modifier = Modifier.width(14.dp))
             Box(
                 modifier = modifier
                     .size(45.dp)
@@ -95,11 +115,59 @@ fun Home(modifier: Modifier = Modifier) {
             }
             Spacer(modifier = Modifier.weight(1f))
         }
+        Spacer(modifier = Modifier.height(24.dp))
+        Row(modifier = Modifier.fillMaxWidth()) {
+            Spacer(modifier = Modifier.width(20.dp))
+            Text(
+                text = stringResource(R.string.select_category),
+                style = TypographyApplication.bodyMedium16
+            )
+        }
+        Spacer(modifier = Modifier.height(23.dp))
+        LazyRow(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            items(categories.size) { index ->
+                val category = categories[index]
+                val isSelected = selectedCategory == index
+
+                Box(
+                    modifier = Modifier
+                        .clickable { selectedCategory = index }
+                        .background(
+                            color = if (isSelected) CustomColors.accent else CustomColors.block,
+                            shape = RoundedCornerShape(8.dp)
+                        )
+                        .height(40.dp)
+                        .width(108.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = category,
+                        style = TypographyApplication.bodyRegular12.copy(
+                            color = if (isSelected) Color.White else Color.Black
+                        ),
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+        }
+        Spacer(modifier = Modifier.height(23.dp))
+        Row(modifier = Modifier.fillMaxWidth()) {
+            Spacer(modifier = Modifier.width(20.dp))
+            Text(
+                text = stringResource(R.string.popular_shoes),
+                style = TypographyApplication.bodyMedium16
+            )
+        }
+        Spacer(modifier = Modifier.height(34.dp))
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-private fun HomePreview() {
+fun HomePreview() {
     Home()
 }
