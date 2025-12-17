@@ -1,5 +1,4 @@
 package com.example.shoestore.ui.screens
-
 import HomeWithBottomNavigation
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
