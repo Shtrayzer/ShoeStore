@@ -1,5 +1,7 @@
 package com.example.shoestore
 
+import AppPreferences
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,6 +13,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.compose.NavHost
@@ -27,12 +30,14 @@ import com.example.shoestore.ui.screens.YouHavePower
 import com.example.shoestore.ui.theme.ShoeStoreTheme
 import com.example.shoestore.ui.viewmodel.SignInViewModel
 import com.example.shoestore.ui.viewmodel.SignUpViewModel
+import androidx.core.content.edit
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val appPrefs = AppPreferences(this)
         setContent {
             ShoeStoreTheme {
                 val navController = rememberNavController()
@@ -45,7 +50,7 @@ class MainActivity : ComponentActivity() {
 
                 NavHost(
                     navController = navController,
-                    startDestination = "welcome"
+                    startDestination = if (appPrefs.isFirstLaunch()) "welcome" else "signUp"
                 ) {
                     composable("signUp") {
                         val viewModel = remember { SignUpViewModel() }
@@ -77,6 +82,7 @@ class MainActivity : ComponentActivity() {
                     }
 
                     composable("welcome") {
+                        appPrefs.markAsLaunched()
                         WelcomeScreen(
                             onNext = { navController.navigate("startJourney") }
                         )
@@ -100,21 +106,5 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    ShoeStoreTheme {
-        Greeting("Android")
     }
 }
