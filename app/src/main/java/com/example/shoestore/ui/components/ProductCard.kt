@@ -43,7 +43,7 @@ fun ProductCard(modifier: Modifier = Modifier,
                 isFavourite: Boolean = false,
                 isAtCart: Boolean = false,
                 onCheckedChange: (Boolean) -> Unit,
-                onAddToCart: (Bgioolean) -> Unit) {
+                onAddToCart: (Boolean) -> Unit) {
     val priceFormatted = String.format("%.2f", price)
      Column(modifier = modifier
         .width(162.dp)

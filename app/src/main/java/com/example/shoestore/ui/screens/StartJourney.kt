@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.sp
 import com.example.shoestore.R
 import com.example.shoestore.ui.components.BlockButton
 import com.example.shoestore.ui.theme.CustomColors
+import com.example.shoestore.ui.theme.TypographyApplication
+import com.example.shoestore.ui.theme.ralewayRegular
 
 @Composable
 fun StartJourney(modifier: Modifier = Modifier, onNext: () -> Unit) {
@@ -43,9 +45,9 @@ fun StartJourney(modifier: Modifier = Modifier, onNext: () -> Unit) {
             )
         }
         Spacer(modifier = Modifier.weight(1f))
-        Text(text = stringResource(R.string.start_journey), fontSize = 34.sp, color = CustomColors.block)
+        Text(text = stringResource(R.string.start_journey), style = TypographyApplication.headingRegular34, color = CustomColors.block)
         Spacer(modifier = Modifier.height(13.dp))
-        Text(text = stringResource(R.string.cool_collection), fontSize = 16.sp, color = CustomColors.subTextLight, modifier = Modifier.width(315.dp), textAlign = TextAlign.Center)
+        Text(text = stringResource(R.string.cool_collection), style = TypographyApplication.bodyRegular16, color = CustomColors.subTextLight, modifier = Modifier.width(315.dp), textAlign = TextAlign.Center)
         Spacer(modifier = Modifier.weight(1f))
         Image(
             painter = painterResource(R.drawable.pager2),

@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.example.shoestore.R
 import com.example.shoestore.ui.components.BlockButton
 import com.example.shoestore.ui.theme.CustomColors
+import com.example.shoestore.ui.theme.TypographyApplication
 
 @Composable
 fun YouHavePower(modifier: Modifier = Modifier, onNext: () -> Unit) {
@@ -43,9 +44,9 @@ fun YouHavePower(modifier: Modifier = Modifier, onNext: () -> Unit) {
             )
         }
         Spacer(modifier = Modifier.weight(1f))
-        Text(text = stringResource(R.string.have_power), fontSize = 34.sp, color = CustomColors.block)
+        Text(text = stringResource(R.string.have_power), style = TypographyApplication.headingRegular34, color = CustomColors.block)
         Spacer(modifier = Modifier.height(13.dp))
-        Text(text = stringResource(R.string.many_plants), fontSize = 16.sp, color = CustomColors.subTextLight, modifier = Modifier.width(315.dp), textAlign = TextAlign.Center)
+        Text(text = stringResource(R.string.many_plants), style = TypographyApplication.bodyRegular16, color = CustomColors.subTextLight, modifier = Modifier.width(315.dp), textAlign = TextAlign.Center)
         Spacer(modifier = Modifier.weight(1f))
         Image(
             painter = painterResource(R.drawable.pager3),

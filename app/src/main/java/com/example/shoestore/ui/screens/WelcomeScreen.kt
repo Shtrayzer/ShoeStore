@@ -28,15 +28,16 @@ import androidx.compose.ui.unit.sp
 import com.example.shoestore.R
 import com.example.shoestore.ui.components.BlockButton
 import com.example.shoestore.ui.theme.CustomColors
+import com.example.shoestore.ui.theme.TypographyApplication
 
 @Composable
 fun WelcomeScreen(modifier: Modifier = Modifier, onNext: () -> Unit) {
     val gradient = Brush.linearGradient(0.0f to CustomColors.accent, 500.0f to CustomColors.disable, start = Offset.Zero, end = Offset.Infinite)
     Column(modifier = Modifier.fillMaxSize().background(gradient), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(modifier = Modifier.weight(0.25f))
-        Text(text = stringResource(R.string.welcome), fontSize = 30.sp, fontWeight = FontWeight.SemiBold, color = CustomColors.block)
+        Spacer(modifier = Modifier.weight(0.5f))
+        Text(text = stringResource(R.string.welcome), style = TypographyApplication.headingBold30, color = CustomColors.block)
         Spacer(modifier = Modifier.weight(1f))
-        Box(modifier = Modifier.fillMaxWidth().weight(2f)) {
+        Box(modifier = Modifier.fillMaxWidth().weight(3f)) {
             Image(
                 painter = painterResource(R.drawable.foot_image),
                 contentDescription = "foot",
@@ -52,7 +53,7 @@ fun WelcomeScreen(modifier: Modifier = Modifier, onNext: () -> Unit) {
         BlockButton(onClick = {
             onNext()
         }, text = stringResource(R.string.start), modifier = Modifier.fillMaxWidth().height(50.dp).padding(horizontal = 20.dp))
-        Spacer(modifier = Modifier.weight(0.25f))
+        Spacer(modifier = Modifier.weight(0.5f))
 
     }
 }
