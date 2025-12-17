@@ -21,6 +21,9 @@ import com.example.shoestore.ui.screens.Home
 import com.example.shoestore.ui.screens.OtpVerificationScreen
 import com.example.shoestore.ui.screens.SignInScreen
 import com.example.shoestore.ui.screens.SignUpScreen
+import com.example.shoestore.ui.screens.StartJourney
+import com.example.shoestore.ui.screens.WelcomeScreen
+import com.example.shoestore.ui.screens.YouHavePower
 import com.example.shoestore.ui.theme.ShoeStoreTheme
 import com.example.shoestore.ui.viewmodel.SignInViewModel
 import com.example.shoestore.ui.viewmodel.SignUpViewModel
@@ -42,7 +45,7 @@ class MainActivity : ComponentActivity() {
 
                 NavHost(
                     navController = navController,
-                    startDestination = "signUp"
+                    startDestination = "welcome"
                 ) {
                     composable("signUp") {
                         val viewModel = remember { SignUpViewModel() }
@@ -70,6 +73,24 @@ class MainActivity : ComponentActivity() {
                             viewModel = viewModel,
                             onVerifyOTPSuccess = { navController.navigate("home") },
                             onBack = { navController.popBackStack() }
+                        )
+                    }
+
+                    composable("welcome") {
+                        WelcomeScreen(
+                            onNext = { navController.navigate("startJourney") }
+                        )
+                    }
+
+                    composable("startJourney") {
+                        StartJourney(
+                            onNext = { navController.navigate("havePower") }
+                        )
+                    }
+
+                    composable("havePower") {
+                        YouHavePower(
+                            onNext = { navController.navigate("signUp") }
                         )
                     }
 

@@ -31,7 +31,7 @@ import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.theme.CustomTypography
 
 @Composable
-fun WelcomeScreen(modifier: Modifier = Modifier) {
+fun WelcomeScreen(modifier: Modifier = Modifier, onNext: () -> Unit) {
     val gradient = Brush.linearGradient(0.0f to CustomColors.accent, 500.0f to CustomColors.disable, start = Offset.Zero, end = Offset.Infinite)
     Column(modifier = Modifier.fillMaxSize().background(gradient), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(modifier = Modifier.weight(0.25f))
@@ -45,7 +45,14 @@ fun WelcomeScreen(modifier: Modifier = Modifier) {
             )
         }
         Spacer(modifier = Modifier.weight(1f))
-        BlockButton(onClick = {}, text = stringResource(R.string.start), modifier = Modifier.fillMaxWidth().height(50.dp).padding(horizontal = 20.dp))
+        Image(
+            painter = painterResource(R.drawable.pager1),
+            contentDescription = "page 1"
+        )
+        Spacer(modifier = Modifier.weight(1f))
+        BlockButton(onClick = {
+            onNext()
+        }, text = stringResource(R.string.start), modifier = Modifier.fillMaxWidth().height(50.dp).padding(horizontal = 20.dp))
         Spacer(modifier = Modifier.weight(0.25f))
 
     }
@@ -54,5 +61,5 @@ fun WelcomeScreen(modifier: Modifier = Modifier) {
 @Preview
 @Composable
 private fun WelcomeScreenPreview() {
-    WelcomeScreen()
+    WelcomeScreen(onNext = {})
 }
