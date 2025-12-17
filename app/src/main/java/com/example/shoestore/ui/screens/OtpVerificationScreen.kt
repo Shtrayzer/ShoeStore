@@ -46,6 +46,7 @@ import com.example.shoestore.data.model.ResendOTPRequest
 import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.OtpTextField
 import com.example.shoestore.ui.theme.CustomColors
+import com.example.shoestore.ui.theme.TypographyApplication
 import kotlinx.coroutines.delay
 
 @Composable
@@ -118,12 +119,12 @@ fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPVie
             }
         }
         Spacer(modifier = Modifier.weight(0.5f))
-        Text(text = stringResource(R.string.otp_verification), fontSize = 32.sp)
+        Text(text = stringResource(R.string.otp_verification), fontSize = 32.sp, style = TypographyApplication.headingRegular32)
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = stringResource(R.string.check_code_verification), fontSize = 16.sp, color = CustomColors.hint, textAlign = TextAlign.Center)
+        Text(text = stringResource(R.string.check_code_verification),style = TypographyApplication.bodyRegular16, fontSize = 16.sp, color = CustomColors.hint, textAlign = TextAlign.Center)
         Spacer(modifier = Modifier.weight(0.25f))
         Box(modifier = Modifier.fillMaxWidth()) {
-            Text(text = stringResource(R.string.otp_code), fontSize = 16.sp, color = CustomColors.text, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold)
+            Text(text = stringResource(R.string.otp_code), style = TypographyApplication.bodyMedium16, fontSize = 16.sp, color = CustomColors.text, textAlign = TextAlign.Center, fontWeight = FontWeight.SemiBold)
         }
         Spacer(modifier = Modifier.height(20.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Absolute.SpaceAround) {

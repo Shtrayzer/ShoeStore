@@ -11,11 +11,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shoestore.ui.theme.CustomColors
+import com.example.shoestore.ui.theme.TypographyApplication
 
 @Composable
 fun BlockButton(modifier: Modifier = Modifier, text: String, onClick: () -> Unit, enabled: Boolean = true) {
     Button(modifier = modifier, onClick = onClick, shape = RoundedCornerShape(14.dp), colors = ButtonDefaults.buttonColors(containerColor = CustomColors.block, disabledContainerColor = CustomColors.disable, disabledContentColor = CustomColors.block), enabled = enabled) {
-        Text(text = text, color = CustomColors.text)
+        Text(text = text, color = CustomColors.text, style = TypographyApplication.bodyRegular14)
     }
 }
 

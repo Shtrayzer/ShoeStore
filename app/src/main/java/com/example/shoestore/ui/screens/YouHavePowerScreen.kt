@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.sp
 import com.example.shoestore.R
 import com.example.shoestore.ui.components.BlockButton
 import com.example.shoestore.ui.theme.CustomColors
-import com.example.shoestore.ui.theme.CustomTypography
 
 @Composable
 fun YouHavePower(modifier: Modifier = Modifier, onNext: () -> Unit) {

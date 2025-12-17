@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.shoestore.ui.theme.TypographyApplication
 
 @Composable
 fun CustomAlertDialog(
@@ -26,11 +27,11 @@ fun CustomAlertDialog(
                 onDismissRequest = onDismiss,
                 title = {
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        Text(title)
+                        Text(title,  style = TypographyApplication.headingSemiBold16)
                     }
                 },
                 text = { Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    Text(text)
+                    Text(text, style = TypographyApplication.bodyRegular16)
                 } },
                 confirmButton = {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {

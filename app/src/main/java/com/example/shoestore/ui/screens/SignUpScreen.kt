@@ -45,6 +45,7 @@ import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.CustomCheckbox
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
+import com.example.shoestore.ui.theme.TypographyApplication
 import com.example.shoestore.ui.viewmodel.SignUpViewModel
 
 @Composable
@@ -90,22 +91,22 @@ fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel, onSi
             }
         }
         Spacer(modifier = Modifier.weight(0.5f))
-        Text(text = stringResource(R.string.register_account), fontSize = 32.sp)
+        Text(text = stringResource(R.string.register_account), fontSize = 32.sp, style = TypographyApplication.headingRegular32)
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = stringResource(R.string.fill_details), fontSize = 16.sp, color = CustomColors.hint)
+        Text(text = stringResource(R.string.fill_details), fontSize = 16.sp, color = CustomColors.hint, style = TypographyApplication.bodyRegular16)
         Spacer(modifier = Modifier.weight(0.25f))
         Column {
-            Text(text = stringResource(R.string.your_name), fontSize = 16.sp)
+            Text(text = stringResource(R.string.your_name), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
             CustomTextField(modifier = Modifier.fillMaxWidth(), value = userName, onValueChange = {userName = it}, placeholderText = "xxxxxxxx")
         }
         Spacer(modifier = Modifier.height(12.dp))
         Column {
-            Text(text = stringResource(R.string.email), fontSize = 16.sp)
+            Text(text = stringResource(R.string.email), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
             CustomTextField(modifier = Modifier.fillMaxWidth(), value = email, onValueChange = {email = it}, placeholderText = "xyz@gmail.com")
         }
         Spacer(modifier = Modifier.height(12.dp))
         Column {
-            Text(text = stringResource(R.string.password), fontSize = 16.sp)
+            Text(text = stringResource(R.string.password), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
             TextField(
                 modifier = Modifier.fillMaxWidth(),
                 value = password,
@@ -134,7 +135,7 @@ fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel, onSi
             Row(verticalAlignment = Alignment.CenterVertically) {
                 CustomCheckbox(checked = checkBoxClicked, onCheckedChange = { checkBoxClicked = it }, modifier = Modifier.size(24.dp))
                 Spacer(modifier = Modifier.width(5.dp))
-                Text(text = stringResource(R.string.agree_processing_personal))
+                Text(text = stringResource(R.string.agree_processing_personal), style = TypographyApplication.bodyRegular16)
             }
         }
         Spacer(modifier = Modifier.height(24.dp))
@@ -154,7 +155,7 @@ fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel, onSi
         Text(text = stringResource(R.string.have_account), modifier = Modifier
             .clickable {
                 toSignInScreen()
-            })
+            }, style = TypographyApplication.bodyRegular16)
         Spacer(modifier = Modifier.height(16.dp))
         Text(text = if (isLoading) "Загрузка..." else "", color = CustomColors.hint)
         Spacer(modifier = Modifier.height(45.dp))

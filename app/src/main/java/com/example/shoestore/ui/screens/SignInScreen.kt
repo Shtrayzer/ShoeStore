@@ -40,6 +40,7 @@ import com.example.shoestore.ui.components.AccentButton
 import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
+import com.example.shoestore.ui.theme.TypographyApplication
 import com.example.shoestore.ui.viewmodel.SignInViewModel
 
 @Composable
@@ -82,17 +83,17 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
             }
         }
         Spacer(modifier = Modifier.weight(0.5f))
-        Text(text = stringResource(R.string.hello_again), fontSize = 32.sp)
+        Text(text = stringResource(R.string.hello_again), fontSize = 32.sp, style = TypographyApplication.headingRegular32)
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = stringResource(R.string.fill_details), fontSize = 16.sp, color = CustomColors.hint)
+        Text(text = stringResource(R.string.fill_details), fontSize = 16.sp, color = CustomColors.hint, style = TypographyApplication.bodyRegular16)
         Spacer(modifier = Modifier.weight(0.25f))
         Column {
-            Text(text = stringResource(R.string.email), fontSize = 16.sp)
+            Text(text = stringResource(R.string.email), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
             CustomTextField(modifier = Modifier.fillMaxWidth(), value = email, onValueChange = {email = it}, placeholderText = "xyz@gmail.com")
         }
         Spacer(modifier = Modifier.height(12.dp))
         Column {
-            Text(text = stringResource(R.string.password), fontSize = 16.sp)
+            Text(text = stringResource(R.string.password), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
             TextField(
                 modifier = Modifier.fillMaxWidth(),
                 value = password,
@@ -118,7 +119,7 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
         }
         Spacer(modifier = Modifier.height(14.dp))
         Box(contentAlignment = Alignment.CenterEnd, modifier = Modifier.fillMaxWidth()) {
-            Text(text = stringResource(R.string.recovery_password), fontSize = 16.sp, color = CustomColors.hint)
+            Text(text = stringResource(R.string.recovery_password), fontSize = 16.sp, color = CustomColors.hint, style = TypographyApplication.bodyRegular12)
         }
         Spacer(modifier = Modifier.height(24.dp))
         AccentButton(modifier = Modifier
@@ -133,7 +134,7 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
         Text(text = stringResource(R.string.new_user),
             modifier = Modifier.clickable {
                 toSignUpScreen()
-            })
+            }, style = TypographyApplication.bodyRegular16)
         Spacer(modifier = Modifier.height(16.dp))
         Text(text = if (isLoading) "Загрузка..." else "", color = CustomColors.hint)
         Spacer(modifier = Modifier.height(45.dp))

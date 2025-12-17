@@ -30,7 +30,6 @@ import com.example.shoestore.ui.screens.YouHavePower
 import com.example.shoestore.ui.theme.ShoeStoreTheme
 import com.example.shoestore.ui.viewmodel.SignInViewModel
 import com.example.shoestore.ui.viewmodel.SignUpViewModel
-import androidx.core.content.edit
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
