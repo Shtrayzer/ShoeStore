@@ -2,6 +2,8 @@ package com.example.shoestore.ui.screens
 
 import HomeWithBottomNavigation
 import android.annotation.SuppressLint
+import android.content.Context
+import android.content.SharedPreferences
 import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.asImageBitmap
@@ -39,6 +41,7 @@ import com.example.shoestore.R
 import com.example.shoestore.data.model.InsertProfileRequest
 import com.example.shoestore.data.model.SignInRequest
 import com.example.shoestore.ui.components.AccentButton
+import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.theme.TypographyApplication
@@ -53,6 +56,12 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
     var isEdit by remember { mutableStateOf(value = false) }
     val profileImage by viewModel.profileImage
     val context = LocalContext.current
+
+    val sharedPreferences: SharedPreferences = context.getSharedPreferences(
+        "my_app_preferences",
+        Context.MODE_PRIVATE
+    )
+    val userId = sharedPreferences.getString("userId", null)
 
     Column(
         modifier = Modifier.fillMaxSize().padding(10.dp),
@@ -176,14 +185,24 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
             Row(modifier = Modifier.fillMaxWidth()) {
                 Spacer(modifier = Modifier.width(20.dp))
                 AccentButton(modifier = Modifier.fillMaxWidth().height(50.dp), onClick = {
-                    //viewModel.insertProfile(InsertProfileRequest(), context = context)
-                    isEdit = false
+                    if(userId != null && name.isNotEmpty() && surname.isNotEmpty() && address.isNotEmpty() && phoneNumber.isNotEmpty()) {
+                        viewModel.insertProfile(InsertProfileRequest(userId = userId , firstname = name, lastname = surname, address = address, phone = phoneNumber), context = context)
+                        isEdit = false
+                    } else {
+                        viewModel.showMessage(title ="Внимание", text = "Заполните все поля")
+                    }
                 }, text = stringResource(R.string.save_npw))
                 Spacer(modifier = Modifier.width(20.dp))
             }
             Spacer(modifier = Modifier.weight(1f))
         }
         HomeWithBottomNavigation(4, onHome = onHome, onFavorite = onFavorite, onNotification = onNotification, onCart = onCart)
+        CustomAlertDialog(
+            show = viewModel.showDialog.value,
+            onDismiss = { viewModel.hideDialog() },
+            text = viewModel.dialogText.value,
+            title = viewModel.dialogTitle.value
+        )
     }
 }
 

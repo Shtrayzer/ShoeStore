@@ -124,7 +124,7 @@ class MainActivity : ComponentActivity() {
 
                 NavHost(
                     navController = navController,
-                    startDestination = /*if (appPrefs.isFirstLaunch()) "welcome" else "signUp"*/ "home"
+                    startDestination = if (appPrefs.isFirstLaunch()) "welcome" else "signUp"
                 ) {
                     composable("signUp") {
                         val viewModel = remember { SignUpViewModel() }

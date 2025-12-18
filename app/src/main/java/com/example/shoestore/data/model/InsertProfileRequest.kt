@@ -1,10 +1,23 @@
 package com.example.shoestore.data.model
 
+import com.google.gson.annotations.SerializedName
+
 data class InsertProfileRequest(
-    val userId : String,
-    val photo : String = "",
-    val firstname : String,
-    val lastname : String,
-    val address : String,
-    val phone : String
+    @SerializedName("user_id")
+    val userId: String,
+
+    @SerializedName("firstname")
+    val firstname: String,
+
+    @SerializedName("lastname")
+    val lastname: String,
+
+    @SerializedName("address")
+    val address: String,
+
+    @SerializedName("phone")
+    val phone: String,
+
+    @SerializedName("photo")
+    val photo: String? = null
 )

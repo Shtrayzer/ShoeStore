@@ -54,13 +54,16 @@ class SignInViewModel : ViewModel() {
                 val response = RetrofitInstance.userManagementService.signIn(signInRequest)
                 if (response.isSuccessful) {
                     response.body()?.let {
-                        viewModelIsSignInSuccessful.value = true
-                        response.body()?.let {
+                        val signInResponse = response.body()
+                        val userId = signInResponse?.user?.id
+
+                        if (userId != null) {
                             sharedPreferences.edit().apply {
-                                putString("userEmail", signInRequest.email)
-                                putString("userId", response.body()?.id)
+                                putString("userId", userId)
+                                putString("userEmail", signInResponse.user.email)
                                 apply()
                             }
+                            viewModelIsSignInSuccessful.value = true
                         }
                     }
                 } else {

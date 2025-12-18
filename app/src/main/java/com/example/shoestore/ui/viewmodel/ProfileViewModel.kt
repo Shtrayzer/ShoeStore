@@ -18,6 +18,25 @@ import kotlinx.coroutines.launch
 
 class ProfileViewModel : ViewModel() {
 
+    private val viewModelShowDialog = mutableStateOf(false)
+    val showDialog: State<Boolean> = viewModelShowDialog
+
+    private val viewModelDialogText = mutableStateOf("")
+    val dialogText: State<String> = viewModelDialogText
+
+    private val viewModelDialogTitle = mutableStateOf("")
+    val dialogTitle: State<String> = viewModelDialogTitle
+
+    fun showMessage(text: String, title: String = "Внимание") {
+        viewModelDialogText.value = text
+        viewModelDialogTitle.value = title
+        viewModelShowDialog.value = true
+    }
+
+    fun hideDialog() {
+        viewModelShowDialog.value = false
+    }
+
     private val viewModelProfileImage = mutableStateOf<Bitmap?>(null)
     val profileImage: State<Bitmap?> = viewModelProfileImage
     private val viewModelUiEvent = Channel<UiEvent>()
@@ -38,30 +57,17 @@ class ProfileViewModel : ViewModel() {
     }
 
     fun insertProfile(insertProfileRequest: InsertProfileRequest, context : Context) {
-        val sharedPreferences: SharedPreferences = context.getSharedPreferences(
-            "my_app_preferences",
-            Context.MODE_PRIVATE
-        )
-        val userId = sharedPreferences.getString("userId", null)
         viewModelScope.launch {
             try {
                 val response = RetrofitInstance.dataManagementService.insertProfile(insertProfileRequest)
                 if (response.isSuccessful) {
-                    Log.d("ProfileViewModel", "Работает")
-//                    response.body()?.let {
-//                        response.body()?.let {
-//
-//                        }
-//                    }
-                } /* else {
-                    if(signInRequest.email.isNotEmpty() && signInRequest.password.isNotEmpty())
-                        showError("Введены некорректные данные пользователя! Попробуйте ещё разочек", title = "Ошибка")
-                    else
-                        showError("Должны быть заполнены все поля")
-                } */
+                    showMessage(title = "Успех", text = "Сохранение профиля пользователя произошло успешно")
+                } else {
+                    showMessage(title = "Ошибка", text = "Не удалось сохранить профиль пользователя ${response.raw()}")
+                }
             } catch (e: Exception) {
                 val errorText: String = e.message.toString()
-                //showError("Ошибка: $errorText", title = "Ошибка авторизации")
+                showMessage("Ошибка: $errorText", title = "Ошибка сохранения профиля")
             } finally {
                 //viewModelIsLoading.value = false
             }

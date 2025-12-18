@@ -24,7 +24,7 @@ interface UserManagementService {
     @POST(value = "/auth/v1/verify")
     suspend fun verifyOTP(@Body verifyOtp: VerifyOtpRequest) : Response<VerifyOtpResponse>
 
-    @Headers("apikey: $API_KEY")
+    @Headers("apikey: $API_KEY", "Authorization: Bearer $API_KEY")
     @POST(value = "auth/v1/token?grant_type=password")
     suspend fun signIn(@Body signInRequest: SignInRequest) : Response<SignInResponse>
 
