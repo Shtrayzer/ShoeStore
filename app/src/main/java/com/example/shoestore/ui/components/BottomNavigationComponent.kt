@@ -21,12 +21,13 @@ import com.example.shoestore.R
 import com.example.shoestore.ui.theme.CustomColors
 
 @Composable
-fun HomeWithBottomNavigation(selectedNumber: Int = 0, onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}) {
+fun HomeWithBottomNavigation(selectedNumber: Int = 0, onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}, onCart: () -> Unit = {}) {
     var selectedItem by remember { mutableStateOf(selectedNumber) }
 
     val items = listOf(
         NavigationItem.Home,
         NavigationItem.Notifications,
+        NavigationItem.Cart,
         NavigationItem.Favorites,
         NavigationItem.Profile
     )
@@ -60,6 +61,8 @@ fun HomeWithBottomNavigation(selectedNumber: Int = 0, onProfile: () -> Unit = {}
                         onFavorite()
                     } else if (item is NavigationItem.Notifications) {
                         onNotification()
+                    } else if (item is NavigationItem.Cart) {
+                        onCart()
                     }
                 },
                 alwaysShowLabel = false
@@ -70,8 +73,9 @@ fun HomeWithBottomNavigation(selectedNumber: Int = 0, onProfile: () -> Unit = {}
 
 sealed class NavigationItem(val title: Int, val icon: Int) {
     object Home : NavigationItem(R.string.explore, R.drawable.home)
-    object Favorites : NavigationItem(R.string.favourite, R.drawable.favorite)
     object Notifications : NavigationItem(R.string.favourite, R.drawable.notification)
+    object Cart : NavigationItem(R.string.cart, R.drawable.bag)
+    object Favorites : NavigationItem(R.string.favourite, R.drawable.favorite)
     object Profile : NavigationItem(R.string.profile, R.drawable.profile)
 }
 

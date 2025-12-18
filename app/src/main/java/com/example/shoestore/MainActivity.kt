@@ -30,6 +30,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.myapplication.ui.viewModel.VerifyOTPViewModel
 import com.example.shoestore.ui.components.CustomAlertDialog
+import com.example.shoestore.ui.screens.CartScreen
 import com.example.shoestore.ui.screens.FavoritesScreen
 import com.example.shoestore.ui.screens.Home
 import com.example.shoestore.ui.screens.NotificationScreen
@@ -177,7 +178,8 @@ class MainActivity : ComponentActivity() {
                         Home(
                             onProfile = { navController.navigate("profile") },
                             onFavorite = { navController.navigate("favorites") },
-                            onNotification = { navController.navigate("notifications") }
+                            onNotification = { navController.navigate("notifications") },
+                            onCart = { navController.navigate("cart") }
                         )
                     }
 
@@ -185,7 +187,8 @@ class MainActivity : ComponentActivity() {
                         FavoritesScreen(
                             onProfile = { navController.navigate("profile") },
                             onHome = { navController.navigate("home") },
-                            onNotification = { navController.navigate("notifications") }
+                            onNotification = { navController.navigate("notifications") },
+                            onCart = { navController.navigate("cart") }
                         )
                     }
 
@@ -193,7 +196,8 @@ class MainActivity : ComponentActivity() {
                         NotificationScreen(
                             onProfile = { navController.navigate("profile") },
                             onHome = { navController.navigate("home") },
-                            onFavorite = { navController.navigate("favorites") }
+                            onFavorite = { navController.navigate("favorites") },
+                            onCart = { navController.navigate("cart") }
                         )
                     }
 
@@ -202,11 +206,21 @@ class MainActivity : ComponentActivity() {
                             onHome = { navController.navigate("home") },
                             onFavorite = { navController.navigate("favorites") },
                             onNotification = { navController.navigate("notifications") },
+                            onCart = { navController.navigate("cart") },
                             onOpenCamera = { profileViewModel.onOpenCamera() },
                             viewModel = profileViewModel
                         )
                     }
+                    composable("cart") {
+                        CartScreen(
+                            onHome = { navController.navigate("home") },
+                            onFavorite = { navController.navigate("favorites") },
+                            onNotification = { navController.navigate("notifications") },
+                            onProfile = { navController.navigate("profile") }
+                        )
+                    }
                 }
+            }
                 CustomAlertDialog(
                     show = showCameraDialog,
                     onDismiss = { showCameraDialog = false },
@@ -240,4 +254,3 @@ class MainActivity : ComponentActivity() {
 
         }
     }
-}

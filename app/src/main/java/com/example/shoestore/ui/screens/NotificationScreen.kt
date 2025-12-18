@@ -10,11 +10,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
-fun NotificationScreen(modifier: Modifier = Modifier, onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}) {
+fun NotificationScreen(modifier: Modifier = Modifier, onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}, onCart: () -> Unit = {}) {
     Column(modifier = Modifier.fillMaxSize()) {
         Text(text = "Notification screen")
         Spacer(modifier = Modifier.weight(1f))
-        HomeWithBottomNavigation(1, onProfile = onProfile, onHome = onHome, onFavorite = onFavorite)
+        HomeWithBottomNavigation(1, onProfile = onProfile, onHome = onHome, onFavorite = onFavorite, onCart = onCart)
     }
 }
 

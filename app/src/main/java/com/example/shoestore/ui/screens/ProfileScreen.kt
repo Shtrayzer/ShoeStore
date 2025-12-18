@@ -1,6 +1,7 @@
 package com.example.shoestore.ui.screens
 
 import HomeWithBottomNavigation
+import android.annotation.SuppressLint
 import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.asImageBitmap
@@ -44,7 +45,7 @@ import com.example.shoestore.ui.theme.TypographyApplication
 import com.example.shoestore.ui.viewmodel.ProfileViewModel
 
 @Composable
-fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}, onOpenCamera: () -> Unit = {}, viewModel: ProfileViewModel) {
+fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}, onCart: () -> Unit = {}, onOpenCamera: () -> Unit = {}, viewModel: ProfileViewModel) {
     var name by remember { mutableStateOf(value = "") }
     var surname by remember { mutableStateOf(value = "") }
     var phoneNumber by remember { mutableStateOf(value = "") }
@@ -148,21 +149,25 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
         Spacer(modifier = Modifier.weight(1f))
         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
             Text(text = stringResource(R.string.your_name), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
+            Spacer(modifier = Modifier.height(17.dp))
             CustomTextField(modifier = Modifier.fillMaxWidth(), value = name, onValueChange = {name = it}, placeholderText = "Emmanuel", isEnabled = isEdit)
         }
         Spacer(modifier = Modifier.height(17.dp))
         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
             Text(text = stringResource(R.string.last_name), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
+            Spacer(modifier = Modifier.height(17.dp))
             CustomTextField(modifier = Modifier.fillMaxWidth(), value = surname, onValueChange = {surname = it}, placeholderText = "Oyiboke", isEnabled = isEdit)
         }
         Spacer(modifier = Modifier.height(17.dp))
         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
             Text(text = stringResource(R.string.address), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
+            Spacer(modifier = Modifier.height(17.dp))
             CustomTextField(modifier = Modifier.fillMaxWidth(), value = address, onValueChange = {address = it}, placeholderText = "Nigeria", isEnabled = isEdit)
         }
         Spacer(modifier = Modifier.height(17.dp))
         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
             Text(text = stringResource(R.string.phone_number), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
+            Spacer(modifier = Modifier.height(17.dp))
             CustomTextField(modifier = Modifier.fillMaxWidth(), value = phoneNumber, onValueChange = {phoneNumber = it}, placeholderText = "+234 811-732-5298", isEnabled = isEdit)
         }
         Spacer(modifier = Modifier.height(17.dp))
@@ -171,17 +176,18 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
             Row(modifier = Modifier.fillMaxWidth()) {
                 Spacer(modifier = Modifier.width(20.dp))
                 AccentButton(modifier = Modifier.fillMaxWidth().height(50.dp), onClick = {
-                    viewModel.insertProfile(InsertProfileRequest(), context = context)
+                    //viewModel.insertProfile(InsertProfileRequest(), context = context)
                     isEdit = false
                 }, text = stringResource(R.string.save_npw))
                 Spacer(modifier = Modifier.width(20.dp))
             }
             Spacer(modifier = Modifier.weight(1f))
         }
-        HomeWithBottomNavigation(3, onHome = onHome, onFavorite = onFavorite, onNotification = onNotification)
+        HomeWithBottomNavigation(4, onHome = onHome, onFavorite = onFavorite, onNotification = onNotification, onCart = onCart)
     }
 }
 
+@SuppressLint("ViewModelConstructorInComposable")
 @Preview(showBackground = true)
 @Composable
 private fun ProfileScreenPreview() {

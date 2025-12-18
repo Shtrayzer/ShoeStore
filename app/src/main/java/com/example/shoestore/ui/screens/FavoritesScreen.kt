@@ -10,11 +10,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 
 @Composable
-fun FavoritesScreen(modifier: Modifier = Modifier, onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}) {
+fun FavoritesScreen(modifier: Modifier = Modifier, onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}, onCart: () -> Unit = {}) {
     Column(modifier = Modifier.fillMaxSize()) {
         Text(text = "Favorites screen")
         Spacer(modifier = Modifier.weight(1f))
-        HomeWithBottomNavigation(2, onProfile = onProfile, onHome = onHome, onNotification = onNotification)
+        HomeWithBottomNavigation(3, onProfile = onProfile, onHome = onHome, onNotification = onNotification, onCart = onCart)
     }
 }
 
