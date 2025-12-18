@@ -1,6 +1,7 @@
 package com.example.shoestore
 
 import AppPreferences
+import NavigationItem
 import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -20,7 +21,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.myapplication.ui.viewModel.VerifyOTPViewModel
+import com.example.shoestore.ui.screens.FavoritesScreen
 import com.example.shoestore.ui.screens.Home
+import com.example.shoestore.ui.screens.NotificationScreen
 import com.example.shoestore.ui.screens.OtpVerificationScreen
 import com.example.shoestore.ui.screens.ProfileScreen
 import com.example.shoestore.ui.screens.SignInScreen
@@ -102,12 +105,34 @@ class MainActivity : ComponentActivity() {
 
                     composable("home") {
                         Home(
-                            onProfile = { navController.navigate("profile") }
+                            onProfile = { navController.navigate("profile") },
+                            onFavorite = { navController.navigate("favorites") },
+                            onNotification = { navController.navigate("notifications") }
+                        )
+                    }
+
+                    composable("favorites") {
+                        FavoritesScreen(
+                            onProfile = { navController.navigate("profile") },
+                            onHome = { navController.navigate("home") },
+                            onNotification = { navController.navigate("notifications") }
+                        )
+                    }
+
+                    composable("notifications") {
+                        NotificationScreen(
+                            onProfile = { navController.navigate("profile") },
+                            onHome = { navController.navigate("home") },
+                            onFavorite = { navController.navigate("favorites") }
                         )
                     }
 
                     composable("profile") {
-                        ProfileScreen()
+                        ProfileScreen(
+                            onHome = { navController.navigate("home") },
+                            onFavorite = { navController.navigate("favorites") },
+                            onNotification = { navController.navigate("notifications") }
+                        )
                     }
                 }
             }

@@ -36,7 +36,7 @@ import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.theme.TypographyApplication
 
 @Composable
-fun ProfileScreen(modifier: Modifier = Modifier) {
+fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}) {
     var name by remember { mutableStateOf(value = "") }
     var surname by remember { mutableStateOf(value = "") }
     var phoneNumber by remember { mutableStateOf(value = "") }
@@ -129,7 +129,7 @@ fun ProfileScreen(modifier: Modifier = Modifier) {
         }
         Spacer(modifier = Modifier.height(17.dp))
         Spacer(modifier = Modifier.weight(1f))
-        HomeWithBottomNavigation(3, onProfile = {})
+        HomeWithBottomNavigation(3, onHome = onHome, onFavorite = onFavorite, onNotification = onNotification)
     }
 }
 
