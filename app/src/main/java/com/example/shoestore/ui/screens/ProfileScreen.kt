@@ -1,6 +1,7 @@
 package com.example.shoestore.ui.screens
 
 import HomeWithBottomNavigation
+import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,6 +32,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shoestore.R
+import com.example.shoestore.ui.components.AccentButton
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.theme.TypographyApplication
@@ -41,6 +43,8 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
     var surname by remember { mutableStateOf(value = "") }
     var phoneNumber by remember { mutableStateOf(value = "") }
     var address by remember { mutableStateOf(value = "") }
+    var isEdit by remember { mutableStateOf(value = false) }
+
     Column(
         modifier = Modifier.fillMaxSize().padding(10.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -60,24 +64,34 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
                     style = TypographyApplication.headingSemiBold16
                 )
             }
-            Box(
-                modifier = modifier
-                    .size(36.dp)
-                    .background(
-                        color = CustomColors.accent,
-                        shape = CircleShape
-                    )
-                    .clickable {},
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.edit),
-                    contentDescription = null,
-                    tint = CustomColors.block,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-            Spacer(modifier = Modifier.width(20.dp))
+                if(!isEdit) {
+                    Box(
+                        modifier = modifier
+                            .size(36.dp)
+                            .background(
+                                color = CustomColors.accent,
+                                shape = CircleShape
+                            )
+                            .clickable { isEdit = true},
+                        contentAlignment = Alignment.Center,
+                    ) {
+                            Icon(
+                                painter = painterResource(R.drawable.edit),
+                                contentDescription = null,
+                                tint = CustomColors.block,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                } else {
+                        Box(
+                            modifier = modifier
+                                .size(36.dp)
+                                .background(
+                                    color = Color.Transparent,
+                                    shape = CircleShape
+                                )) {}
+                    }
+                Spacer(modifier = Modifier.width(20.dp))
         }
         Spacer(modifier = Modifier.weight(0.15f))
         Box(
@@ -99,36 +113,49 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
         }
         Spacer(modifier = Modifier.height(8.dp))
         Text(text = "Emmanuel Oyiboke", style = TypographyApplication.bodyRegular20)
-        Spacer(modifier = Modifier.height(35.dp))
-        Box(modifier = Modifier.fillMaxWidth().height(65.dp)) {
-            Image(
-                painter = painterResource(R.drawable.loyal_card_code),
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize()
-            )
+        if(isEdit) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(text = stringResource(R.string.change_profile_picture), color = CustomColors.accent, style = TypographyApplication.bodyRegular12)
+        } else {
+            Spacer(modifier = Modifier.height(35.dp))
+            Box(modifier = Modifier.fillMaxWidth().height(65.dp)) {
+                Image(
+                    painter = painterResource(R.drawable.loyal_card_code),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         }
         Spacer(modifier = Modifier.weight(1f))
         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
             Text(text = stringResource(R.string.your_name), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
-            CustomTextField(modifier = Modifier.fillMaxWidth(), value = name, onValueChange = {name = it}, placeholderText = "Emmanuel")
+            CustomTextField(modifier = Modifier.fillMaxWidth(), value = name, onValueChange = {name = it}, placeholderText = "Emmanuel", isEnabled = isEdit)
         }
         Spacer(modifier = Modifier.height(17.dp))
         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
             Text(text = stringResource(R.string.last_name), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
-            CustomTextField(modifier = Modifier.fillMaxWidth(), value = surname, onValueChange = {surname = it}, placeholderText = "Oyiboke")
+            CustomTextField(modifier = Modifier.fillMaxWidth(), value = surname, onValueChange = {surname = it}, placeholderText = "Oyiboke", isEnabled = isEdit)
         }
         Spacer(modifier = Modifier.height(17.dp))
         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
             Text(text = stringResource(R.string.address), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
-            CustomTextField(modifier = Modifier.fillMaxWidth(), value = address, onValueChange = {address = it}, placeholderText = "Nigeria")
+            CustomTextField(modifier = Modifier.fillMaxWidth(), value = address, onValueChange = {address = it}, placeholderText = "Nigeria", isEnabled = isEdit)
         }
         Spacer(modifier = Modifier.height(17.dp))
         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
             Text(text = stringResource(R.string.phone_number), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
-            CustomTextField(modifier = Modifier.fillMaxWidth(), value = phoneNumber, onValueChange = {phoneNumber = it}, placeholderText = "+234 811-732-5298")
+            CustomTextField(modifier = Modifier.fillMaxWidth(), value = phoneNumber, onValueChange = {phoneNumber = it}, placeholderText = "+234 811-732-5298", isEnabled = isEdit)
         }
         Spacer(modifier = Modifier.height(17.dp))
         Spacer(modifier = Modifier.weight(1f))
+        if(isEdit) {
+            Row(modifier = Modifier.fillMaxWidth()) {
+                Spacer(modifier = Modifier.width(20.dp))
+                AccentButton(modifier = Modifier.fillMaxWidth().height(50.dp), onClick = { isEdit = false }, text = stringResource(R.string.save_npw))
+                Spacer(modifier = Modifier.width(20.dp))
+            }
+            Spacer(modifier = Modifier.weight(1f))
+        }
         HomeWithBottomNavigation(3, onHome = onHome, onFavorite = onFavorite, onNotification = onNotification)
     }
 }

@@ -19,7 +19,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shoestore.R
 import com.example.shoestore.ui.theme.CustomColors
-import com.example.shoestore.ui.theme.TypographyApplication
 
 @Composable
 fun HomeWithBottomNavigation(selectedNumber: Int = 0, onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}) {

@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.example.shoestore.ui.theme.CustomColors
 
 @Composable
-fun CustomTextField(modifier: Modifier = Modifier, value: String, onValueChange: (String) -> Unit, placeholderText: String) {
+fun CustomTextField(modifier: Modifier = Modifier, value: String, onValueChange: (String) -> Unit, placeholderText: String, trailingIcon : @Composable (() -> Unit)? = null, isEnabled: Boolean = true) {
     TextField(modifier = modifier,
               value = value,
               onValueChange = onValueChange,
@@ -28,12 +28,15 @@ fun CustomTextField(modifier: Modifier = Modifier, value: String, onValueChange:
                         unfocusedContainerColor = CustomColors.background,
                         focusedContainerColor = CustomColors.background,
                         focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent),
-        placeholder = { Text(text = placeholderText, color = CustomColors.hint) })
+                        unfocusedIndicatorColor = Color.Transparent,
+                        disabledContainerColor = CustomColors.subTextLight),
+        placeholder = { Text(text = placeholderText, color = CustomColors.hint) },
+        trailingIcon = trailingIcon,
+        enabled = isEnabled)
 }
 
 @Preview
 @Composable
 private fun CustomTextFieldPreview() {
-    CustomTextField(value = "", onValueChange = {}, placeholderText = "xxxxxxxx")
+    CustomTextField(value = "", onValueChange = {}, placeholderText = "xxxxxxxx", isEnabled = false)
 }
