@@ -56,6 +56,7 @@ class SignUpViewModel : ViewModel() {
                     response.body()?.let {
                         sharedPreferences.edit().apply {
                             putString("userEmail", signUpRequest.email)
+                            putString("userId", response.body()?.id)
                             apply()
                         }
                         viewModelIsSignUpSuccessful.value = true

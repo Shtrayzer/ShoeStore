@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -49,6 +50,7 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
     var password by remember { mutableStateOf(value = "") }
     var isShowPassword by remember { mutableStateOf(value = false) }
     val isSignInSuccessful by viewModel.isSignInSuccessful
+    val context = LocalContext.current
     val isLoading by viewModel.isLoading
     LaunchedEffect(isSignInSuccessful) {
         if (isSignInSuccessful) {
@@ -127,7 +129,7 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
             .height(50.dp), text = stringResource(R.string.sign_in), onClick = {
             if(isValidEmail(email) &&
                 password.length >= 6) {
-                    viewModel.signIn(SignInRequest(email, password))
+                    viewModel.signIn(SignInRequest(email, password), context = context)
             }
         })
         Spacer(modifier = Modifier.weight(1f))
@@ -136,7 +138,7 @@ fun SignInScreen(modifier: Modifier = Modifier, viewModel: SignInViewModel, onSi
                 toSignUpScreen()
             }, style = TypographyApplication.bodyRegular16)
         Spacer(modifier = Modifier.height(16.dp))
-        Text(text = if (isLoading) "Загрузка..." else "", color = CustomColors.hint)
+        Text(text = if (isLoading) "Loading..." else "", color = CustomColors.hint)
         Spacer(modifier = Modifier.height(45.dp))
     }
     CustomAlertDialog(

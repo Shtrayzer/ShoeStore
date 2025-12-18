@@ -157,7 +157,7 @@ fun SignUpScreen(modifier: Modifier = Modifier, viewModel: SignUpViewModel, onSi
                 toSignInScreen()
             }, style = TypographyApplication.bodyRegular16)
         Spacer(modifier = Modifier.height(16.dp))
-        Text(text = if (isLoading) "Загрузка..." else "", color = CustomColors.hint)
+        Text(text = if (isLoading) "Loading..." else "", color = CustomColors.hint)
         Spacer(modifier = Modifier.height(45.dp))
     }
     CustomAlertDialog(

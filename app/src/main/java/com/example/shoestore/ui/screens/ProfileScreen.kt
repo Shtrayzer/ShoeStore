@@ -28,12 +28,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shoestore.R
+import com.example.shoestore.data.model.InsertProfileRequest
+import com.example.shoestore.data.model.SignInRequest
 import com.example.shoestore.ui.components.AccentButton
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
@@ -48,6 +51,7 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
     var address by remember { mutableStateOf(value = "") }
     var isEdit by remember { mutableStateOf(value = false) }
     val profileImage by viewModel.profileImage
+    val context = LocalContext.current
 
     Column(
         modifier = Modifier.fillMaxSize().padding(10.dp),
@@ -166,7 +170,10 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
         if(isEdit) {
             Row(modifier = Modifier.fillMaxWidth()) {
                 Spacer(modifier = Modifier.width(20.dp))
-                AccentButton(modifier = Modifier.fillMaxWidth().height(50.dp), onClick = { isEdit = false }, text = stringResource(R.string.save_npw))
+                AccentButton(modifier = Modifier.fillMaxWidth().height(50.dp), onClick = {
+                    viewModel.insertProfile(InsertProfileRequest(), context = context)
+                    isEdit = false
+                }, text = stringResource(R.string.save_npw))
                 Spacer(modifier = Modifier.width(20.dp))
             }
             Spacer(modifier = Modifier.weight(1f))

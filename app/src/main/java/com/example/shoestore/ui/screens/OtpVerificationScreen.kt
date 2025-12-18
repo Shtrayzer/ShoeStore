@@ -73,7 +73,7 @@ fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPVie
     LaunchedEffect(key1 = isTimerRunning) {
         if (isTimerRunning && remainingSeconds > 0) {
             while (remainingSeconds > 0) {
-                delay(1000L) // 1 секунда
+                delay(1000L)
                 remainingSeconds--
             }
             isTimerRunning = false
@@ -238,7 +238,7 @@ fun OtpVerificationScreen(modifier: Modifier = Modifier, viewModel: VerifyOTPVie
             }
         }
         Spacer(modifier = Modifier.height(16.dp))
-        Text(text = if (isLoading) "Загрузка..." else "", color = CustomColors.hint)
+        Text(text = if (isLoading) "Loading..." else "", color = CustomColors.hint)
         Spacer(modifier = Modifier.weight(1f))
     }
     CustomAlertDialog(

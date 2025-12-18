@@ -41,7 +41,11 @@ class SignInViewModel : ViewModel() {
     private val viewModelIsLoading = mutableStateOf(false)
     val isLoading: State<Boolean> = viewModelIsLoading
 
-    fun signIn(signInRequest: SignInRequest) {
+    fun signIn(signInRequest: SignInRequest, context : Context) {
+        val sharedPreferences: SharedPreferences = context.getSharedPreferences(
+            "my_app_preferences",
+            Context.MODE_PRIVATE
+        )
         if (viewModelIsLoading.value) return
         viewModelIsLoading.value = true
 
@@ -51,6 +55,13 @@ class SignInViewModel : ViewModel() {
                 if (response.isSuccessful) {
                     response.body()?.let {
                         viewModelIsSignInSuccessful.value = true
+                        response.body()?.let {
+                            sharedPreferences.edit().apply {
+                                putString("userEmail", signInRequest.email)
+                                putString("userId", response.body()?.id)
+                                apply()
+                            }
+                        }
                     }
                 } else {
                     if(signInRequest.email.isNotEmpty() && signInRequest.password.isNotEmpty())

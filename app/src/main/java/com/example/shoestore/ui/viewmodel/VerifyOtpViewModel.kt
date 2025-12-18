@@ -6,6 +6,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
@@ -73,7 +74,7 @@ class VerifyOTPViewModel : ViewModel() {
                 val response = RetrofitInstance.userManagementService.resendOTP(resendOTPRequest)
                 if (response.isSuccessful) {
                     response.body()?.let {
-                        // maybe feedback
+
                     }
                 } else {
                     showError("Не удалось отправить новый код OTP", title = "Ошибка OTP")
