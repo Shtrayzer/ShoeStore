@@ -209,7 +209,7 @@ fun Home(modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.width(20.dp))
         }
         Spacer(modifier = Modifier.weight(1f))
-        HomeWithBottomNavigation()
+        HomeWithBottomNavigation(0)
     }
 }
 

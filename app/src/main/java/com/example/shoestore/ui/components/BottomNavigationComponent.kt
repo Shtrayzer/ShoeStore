@@ -24,8 +24,8 @@ import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.theme.TypographyApplication
 
 @Composable
-fun HomeWithBottomNavigation() {
-    var selectedItem by remember { mutableStateOf(0) }
+fun HomeWithBottomNavigation(selectedNumber: Int = 0) {
+    var selectedItem by remember { mutableStateOf(selectedNumber) }
 
     val items = listOf(
         NavigationItem.Home,
@@ -33,27 +33,30 @@ fun HomeWithBottomNavigation() {
         NavigationItem.Favorites,
         NavigationItem.Profile
     )
-        NavigationBar(
-            containerColor = Color.White,
-            contentColor = CustomColors.accent,
-        ) {
-            items.forEach { item ->
-                val selected = item == items[selectedItem]
-                NavigationBarItem(
-                    icon = {
-                        Icon(
-                            painter = painterResource(item.icon),
-                            contentDescription = stringResource(item.title),
-                            tint = if (selected) CustomColors.accent else Color.Gray,
-                            modifier = Modifier.size(24.dp)
-                        )
-                    },
-                    selected = selected,
-                    onClick = { selectedItem = items.indexOf(item) },
-                    alwaysShowLabel = false
-                )
-            }
+
+    NavigationBar(
+        containerColor = Color.White,
+        contentColor = CustomColors.accent,
+        modifier = Modifier
+    ) {
+        items.forEach { item ->
+            val index = items.indexOf(item)
+            val selected = selectedItem == index
+            NavigationBarItem(
+                icon = {
+                    Icon(
+                        painter = painterResource(item.icon),
+                        contentDescription = stringResource(item.title),
+                        tint = if (selected) CustomColors.accent else Color.Gray,
+                        modifier = Modifier.size(24.dp)
+                    )
+                },
+                selected = selected,
+                onClick = { selectedItem = index },
+                alwaysShowLabel = false
+            )
         }
+    }
 }
 
 sealed class NavigationItem(val title: Int, val icon: Int) {

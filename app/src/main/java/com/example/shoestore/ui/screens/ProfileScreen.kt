@@ -128,7 +128,7 @@ fun ProfileScreen(modifier: Modifier = Modifier) {
         }
         Spacer(modifier = Modifier.height(17.dp))
         Spacer(modifier = Modifier.weight(1f))
-        HomeWithBottomNavigation()
+        HomeWithBottomNavigation(3)
     }
 }
 
