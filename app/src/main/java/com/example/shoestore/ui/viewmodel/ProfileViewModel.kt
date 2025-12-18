@@ -56,20 +56,18 @@ class ProfileViewModel : ViewModel() {
         viewModelUiEvent.trySend(UiEvent.ImageLoaded(bitmap))
     }
 
-    fun insertProfile(insertProfileRequest: InsertProfileRequest, context : Context) {
+    fun upsertProfile(request: InsertProfileRequest) {
         viewModelScope.launch {
             try {
-                val response = RetrofitInstance.dataManagementService.insertProfile(insertProfileRequest)
+                val response = RetrofitInstance.dataManagementService.upsertProfile(request)
                 if (response.isSuccessful) {
-                    showMessage(title = "Успех", text = "Сохранение профиля пользователя произошло успешно")
+                    showMessage("Профиль сохранён", "Успех")
                 } else {
-                    showMessage(title = "Ошибка", text = "Не удалось сохранить профиль пользователя ${response.raw()}")
+                    val errorMsg = response.message().ifBlank { "Ошибка ${response.code()}" }
+                    showMessage("Не удалось сохранить: $errorMsg", "Ошибка")
                 }
             } catch (e: Exception) {
-                val errorText: String = e.message.toString()
-                showMessage("Ошибка: $errorText", title = "Ошибка сохранения профиля")
-            } finally {
-                //viewModelIsLoading.value = false
+                showMessage("Сетевая ошибка: ${e.message}", "Ошибка")
             }
         }
     }

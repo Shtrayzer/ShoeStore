@@ -141,7 +141,7 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
             }
         }
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = "Emmanuel Oyiboke", style = TypographyApplication.bodyRegular20)
+        Text(text = "$name $surname", style = TypographyApplication.bodyRegular20)
         if(isEdit) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(modifier = Modifier.clickable { onOpenCamera()  }, text = stringResource(R.string.change_profile_picture), color = CustomColors.accent, style = TypographyApplication.bodyRegular12)
@@ -186,7 +186,16 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
                 Spacer(modifier = Modifier.width(20.dp))
                 AccentButton(modifier = Modifier.fillMaxWidth().height(50.dp), onClick = {
                     if(userId != null && name.isNotEmpty() && surname.isNotEmpty() && address.isNotEmpty() && phoneNumber.isNotEmpty()) {
-                        viewModel.insertProfile(InsertProfileRequest(userId = userId , firstname = name, lastname = surname, address = address, phone = phoneNumber), context = context)
+                        viewModel.upsertProfile(
+                            InsertProfileRequest(
+                                userId = userId,
+                                firstname = name,
+                                lastname = surname,
+                                address = address,
+                                phone = phoneNumber,
+                                photo = null
+                            )
+                        )
                         isEdit = false
                     } else {
                         viewModel.showMessage(title ="Внимание", text = "Заполните все поля")
