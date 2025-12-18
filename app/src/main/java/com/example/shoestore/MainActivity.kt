@@ -22,6 +22,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.myapplication.ui.viewModel.VerifyOTPViewModel
 import com.example.shoestore.ui.screens.Home
 import com.example.shoestore.ui.screens.OtpVerificationScreen
+import com.example.shoestore.ui.screens.ProfileScreen
 import com.example.shoestore.ui.screens.SignInScreen
 import com.example.shoestore.ui.screens.SignUpScreen
 import com.example.shoestore.ui.screens.StartJourney
@@ -100,7 +101,13 @@ class MainActivity : ComponentActivity() {
                     }
 
                     composable("home") {
-                        Home()
+                        Home(
+                            onProfile = { navController.navigate("profile") }
+                        )
+                    }
+
+                    composable("profile") {
+                        ProfileScreen()
                     }
                 }
             }

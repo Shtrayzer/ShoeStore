@@ -1,4 +1,3 @@
-
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -19,12 +18,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.shoestore.R
-import com.example.shoestore.ui.screens.Home
 import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.theme.TypographyApplication
 
 @Composable
-fun HomeWithBottomNavigation(selectedNumber: Int = 0) {
+fun HomeWithBottomNavigation(selectedNumber: Int = 0, onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}) {
     var selectedItem by remember { mutableStateOf(selectedNumber) }
 
     val items = listOf(
@@ -42,6 +40,7 @@ fun HomeWithBottomNavigation(selectedNumber: Int = 0) {
         items.forEach { item ->
             val index = items.indexOf(item)
             val selected = selectedItem == index
+
             NavigationBarItem(
                 icon = {
                     Icon(
@@ -52,7 +51,18 @@ fun HomeWithBottomNavigation(selectedNumber: Int = 0) {
                     )
                 },
                 selected = selected,
-                onClick = { selectedItem = index },
+                onClick = {
+                    selectedItem = index
+                    if (item is NavigationItem.Profile) {
+                        onProfile()
+                    } else if (item is NavigationItem.Home) {
+                        onHome()
+                    } else if (item is NavigationItem.Favorites) {
+                        onFavorite()
+                    } else if (item is NavigationItem.Notifications) {
+                        onNotification()
+                    }
+                },
                 alwaysShowLabel = false
             )
         }
@@ -60,14 +70,14 @@ fun HomeWithBottomNavigation(selectedNumber: Int = 0) {
 }
 
 sealed class NavigationItem(val title: Int, val icon: Int) {
-      object Home : NavigationItem(R.string.explore, R.drawable.home)
-      object Favorites : NavigationItem(R.string.favourite, R.drawable.favorite)
-      object Notifications : NavigationItem(R.string.favourite, R.drawable.notification)
-      object Profile : NavigationItem(R.string.profile, R.drawable.profile)
+    object Home : NavigationItem(R.string.explore, R.drawable.home)
+    object Favorites : NavigationItem(R.string.favourite, R.drawable.favorite)
+    object Notifications : NavigationItem(R.string.favourite, R.drawable.notification)
+    object Profile : NavigationItem(R.string.profile, R.drawable.profile)
 }
 
 @Preview
 @Composable
 private fun HomeWithBottomNavigationPreview() {
-    HomeWithBottomNavigation()
+    HomeWithBottomNavigation(1)
 }

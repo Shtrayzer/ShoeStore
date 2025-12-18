@@ -46,7 +46,7 @@ import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.theme.TypographyApplication
 
 @Composable
-fun Home(modifier: Modifier = Modifier) {
+fun Home(modifier: Modifier = Modifier, onProfile: () -> Unit) {
     var search by remember { mutableStateOf(value = "") }
     var categories =
         listOf<String>(stringResource(R.string.see_all), "Outdoor", "Tennis", "Running")
@@ -209,12 +209,12 @@ fun Home(modifier: Modifier = Modifier) {
             Spacer(modifier = Modifier.width(20.dp))
         }
         Spacer(modifier = Modifier.weight(1f))
-        HomeWithBottomNavigation(0)
+        HomeWithBottomNavigation(0, onProfile)
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 fun HomePreview() {
-    Home()
+    Home(onProfile = {})
 }

@@ -122,13 +122,14 @@ fun ProfileScreen(modifier: Modifier = Modifier) {
             Text(text = stringResource(R.string.address), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
             CustomTextField(modifier = Modifier.fillMaxWidth(), value = address, onValueChange = {address = it}, placeholderText = "Nigeria")
         }
+        Spacer(modifier = Modifier.height(17.dp))
         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
             Text(text = stringResource(R.string.phone_number), fontSize = 16.sp, style = TypographyApplication.bodyMedium16)
             CustomTextField(modifier = Modifier.fillMaxWidth(), value = phoneNumber, onValueChange = {phoneNumber = it}, placeholderText = "+234 811-732-5298")
         }
         Spacer(modifier = Modifier.height(17.dp))
         Spacer(modifier = Modifier.weight(1f))
-        HomeWithBottomNavigation(3)
+        HomeWithBottomNavigation(3, onProfile = {})
     }
 }
 
