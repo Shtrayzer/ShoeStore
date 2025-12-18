@@ -19,6 +19,8 @@ import com.example.shoestore.ui.theme.TypographyApplication
 fun CustomAlertDialog(
     show: Boolean,
     onDismiss: () -> Unit,
+    onAccept: () -> Unit = onDismiss,
+    acceptText: String = "ОК",
     title: String,
     text: String
     ) {
@@ -37,7 +39,7 @@ fun CustomAlertDialog(
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
                        SubTextButton(modifier = Modifier.weight(2f), onClick = onDismiss, text =  "Отмена")
                        Spacer(modifier = Modifier.weight(0.25f))
-                       AccentButton(modifier = Modifier.weight(2f), onClick = onDismiss, text =  "Ок")
+                       AccentButton(modifier = Modifier.weight(2f), onClick = onAccept, text =  acceptText)
                     }
                 }
             )
@@ -47,5 +49,5 @@ fun CustomAlertDialog(
 @Preview
 @Composable
 private fun CustomAlertDialogPreview() {
-    CustomAlertDialog(true, {}, "Внимание", "dexgd[sfgsa")
+    CustomAlertDialog(true, {}, title = "Внимание", text = "dexgd[sfgsa")
 }

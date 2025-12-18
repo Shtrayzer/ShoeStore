@@ -3,6 +3,7 @@ package com.example.shoestore.ui.screens
 import HomeWithBottomNavigation
 import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -25,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -36,14 +38,16 @@ import com.example.shoestore.ui.components.AccentButton
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.theme.TypographyApplication
+import com.example.shoestore.ui.viewmodel.ProfileViewModel
 
 @Composable
-fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}) {
+fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}, onOpenCamera: () -> Unit = {}, viewModel: ProfileViewModel) {
     var name by remember { mutableStateOf(value = "") }
     var surname by remember { mutableStateOf(value = "") }
     var phoneNumber by remember { mutableStateOf(value = "") }
     var address by remember { mutableStateOf(value = "") }
     var isEdit by remember { mutableStateOf(value = false) }
+    val profileImage by viewModel.profileImage
 
     Column(
         modifier = Modifier.fillMaxSize().padding(10.dp),
@@ -104,18 +108,29 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
                 .clickable {},
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                painter = painterResource(R.drawable.photo_camera),
-                contentDescription = null,
-                tint = CustomColors.hint,
-                modifier = Modifier.size(48.dp)
-            )
+            val currentImage = profileImage
+            if (currentImage != null) {
+                Image(
+                    bitmap = currentImage.asImageBitmap(),
+                    contentDescription = null,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(CircleShape)
+                )
+            } else {
+                Icon(
+                    painter = painterResource(R.drawable.photo_camera),
+                    contentDescription = null,
+                    tint = CustomColors.hint,
+                    modifier = Modifier.size(48.dp)
+                )
+            }
         }
         Spacer(modifier = Modifier.height(8.dp))
         Text(text = "Emmanuel Oyiboke", style = TypographyApplication.bodyRegular20)
         if(isEdit) {
             Spacer(modifier = Modifier.height(8.dp))
-            Text(text = stringResource(R.string.change_profile_picture), color = CustomColors.accent, style = TypographyApplication.bodyRegular12)
+            Text(modifier = Modifier.clickable { onOpenCamera()  }, text = stringResource(R.string.change_profile_picture), color = CustomColors.accent, style = TypographyApplication.bodyRegular12)
         } else {
             Spacer(modifier = Modifier.height(35.dp))
             Box(modifier = Modifier.fillMaxWidth().height(65.dp)) {
@@ -163,5 +178,5 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
 @Preview(showBackground = true)
 @Composable
 private fun ProfileScreenPreview() {
-    ProfileScreen()
+    ProfileScreen(viewModel = ProfileViewModel())
 }
