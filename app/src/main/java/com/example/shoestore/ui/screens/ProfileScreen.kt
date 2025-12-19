@@ -4,7 +4,6 @@ import HomeWithBottomNavigation
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
-import android.graphics.drawable.Icon
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.background
@@ -23,9 +22,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,13 +40,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.shoestore.R
-import com.example.shoestore.data.model.InsertProfileRequest
-import com.example.shoestore.data.model.SignInRequest
 import com.example.shoestore.ui.components.AccentButton
 import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.theme.TypographyApplication
+import com.example.shoestore.ui.viewmodel.ProfileUiState
 import com.example.shoestore.ui.viewmodel.ProfileViewModel
 
 @Composable
@@ -62,6 +63,17 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
         Context.MODE_PRIVATE
     )
     val userId = sharedPreferences.getString("userId", null)
+
+    val uiState by viewModel.uiState.collectAsState()
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(Unit) {
+        viewModel.loadProfile(userId)
+        name = viewModel.uiState.value.firstName
+        surname = viewModel.uiState.value.lastname
+        address = viewModel.uiState.value.address
+        phoneNumber = viewModel.uiState.value.phone
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(10.dp),
@@ -185,20 +197,18 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
             Row(modifier = Modifier.fillMaxWidth()) {
                 Spacer(modifier = Modifier.width(20.dp))
                 AccentButton(modifier = Modifier.fillMaxWidth().height(50.dp), onClick = {
-                    if(userId != null && name.isNotEmpty() && surname.isNotEmpty() && address.isNotEmpty() && phoneNumber.isNotEmpty()) {
-                        viewModel.upsertProfile(
-                            InsertProfileRequest(
-                                userId = userId,
-                                firstname = name,
-                                lastname = surname,
-                                address = address,
-                                phone = phoneNumber,
-                                photo = null
-                            )
+                    if (userId != null && name.isNotEmpty() && surname.isNotEmpty()) {
+                        viewModel.upsertProfileWithPhoto(
+                            userId = userId,
+                            firstname = name,
+                            lastname = surname,
+                            address = address,
+                            phone = phoneNumber,
+                            context = context
                         )
                         isEdit = false
                     } else {
-                        viewModel.showMessage(title ="Внимание", text = "Заполните все поля")
+                        viewModel.showMessage("Заполните обязательные поля")
                     }
                 }, text = stringResource(R.string.save_npw))
                 Spacer(modifier = Modifier.width(20.dp))

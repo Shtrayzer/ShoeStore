@@ -2,6 +2,7 @@ package com.example.shoestore.data
 
 
 import com.example.shoestore.data.service.DataManagementService
+import com.example.shoestore.data.service.StorageService
 import com.example.shoestore.data.service.UserManagementService
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
@@ -23,5 +24,6 @@ object RetrofitInstance {
 
     val userManagementService = retrofit.create(UserManagementService::class.java)
     val dataManagementService = retrofit.create(DataManagementService::class.java)
+    val storageService = retrofit.create(StorageService::class.java)
 }
 
