@@ -254,7 +254,7 @@ fun ProfileScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
-                        text = "Загрузка профиля...",
+                        text = "Loading...",
                         style = TypographyApplication.bodyMedium16,
                         color = CustomColors.text
                     )
