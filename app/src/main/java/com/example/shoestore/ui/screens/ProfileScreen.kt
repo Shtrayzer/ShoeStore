@@ -244,6 +244,24 @@ fun ProfileScreen(
             }
             Spacer(modifier = Modifier.weight(1f))
         }
+        if (uiState.isLoading) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(CustomColors.background),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(
+                        text = "Загрузка профиля...",
+                        style = TypographyApplication.bodyMedium16,
+                        color = CustomColors.text
+                    )
+                }
+            }
+            return
+        }
         HomeWithBottomNavigation(4, onHome = onHome, onFavorite = onFavorite, onNotification = onNotification, onCart = onCart)
         CustomAlertDialog(
             show = viewModel.showDialog.value,
