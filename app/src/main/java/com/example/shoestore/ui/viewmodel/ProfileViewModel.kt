@@ -203,7 +203,6 @@ class ProfileViewModel : ViewModel() {
 
                 if (body.isNullOrBlank()) {
                     Log.d("loadProfile", "Profile not found, creating new one")
-                    // Профиль не найден - это нормально, оставляем пустые поля
                     viewModelUiState.update {
                         it.copy(
                             firstName = "",
@@ -216,7 +215,6 @@ class ProfileViewModel : ViewModel() {
                     return@launch
                 }
 
-                // Парсим JSON
                 val gson = Gson()
                 val profiles: Array<ProfileResponse> = gson.fromJson(body, Array<ProfileResponse>::class.java)
 

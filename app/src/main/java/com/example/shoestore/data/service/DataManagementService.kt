@@ -27,4 +27,8 @@ interface DataManagementService {
         @Query("user_id", encoded = true) userId: String
     ): Response<List<ProfileResponse>>
 
+    @GET("rest/v1/products")
+    suspend fun getProducts(
+        @Query("?select=*", encoded = true) userId: String
+    ): Response<List<ProfileResponse>>
 }
