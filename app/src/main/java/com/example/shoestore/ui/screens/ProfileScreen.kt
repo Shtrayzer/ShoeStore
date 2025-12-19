@@ -45,15 +45,16 @@ import com.example.shoestore.ui.components.CustomAlertDialog
 import com.example.shoestore.ui.components.CustomTextField
 import com.example.shoestore.ui.theme.CustomColors
 import com.example.shoestore.ui.theme.TypographyApplication
-import com.example.shoestore.ui.viewmodel.ProfileUiState
 import com.example.shoestore.ui.viewmodel.ProfileViewModel
 
 @Composable
 fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}, onCart: () -> Unit = {}, onOpenCamera: () -> Unit = {}, viewModel: ProfileViewModel) {
-    var name by remember { mutableStateOf(value = "") }
-    var surname by remember { mutableStateOf(value = "") }
-    var phoneNumber by remember { mutableStateOf(value = "") }
-    var address by remember { mutableStateOf(value = "") }
+    val uiState by viewModel.uiState.collectAsState()
+
+    var name by remember { mutableStateOf(uiState.firstName) }
+    var surname by remember { mutableStateOf(uiState.lastname) }
+    var phoneNumber by remember { mutableStateOf(uiState.phone) }
+    var address by remember { mutableStateOf(uiState.address) }
     var isEdit by remember { mutableStateOf(value = false) }
     val profileImage by viewModel.profileImage
     val context = LocalContext.current
@@ -62,18 +63,17 @@ fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, on
         "my_app_preferences",
         Context.MODE_PRIVATE
     )
-    val userId = sharedPreferences.getString("userId", null)
 
-    val uiState by viewModel.uiState.collectAsState()
+    val userId = sharedPreferences.getString("userId", null)
+    LaunchedEffect(uiState) {
+        if (userId != null) {
+            viewModel.loadProfile(userId)
+        } else {
+            viewModel.showMessage("Не найден ID пользователя")
+        }
+    }
     val scope = rememberCoroutineScope()
 
-    LaunchedEffect(Unit) {
-        viewModel.loadProfile(userId)
-        name = viewModel.uiState.value.firstName
-        surname = viewModel.uiState.value.lastname
-        address = viewModel.uiState.value.address
-        phoneNumber = viewModel.uiState.value.phone
-    }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(10.dp),
