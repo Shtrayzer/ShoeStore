@@ -161,12 +161,15 @@ class ProfileViewModel : ViewModel() {
         }
     }
 
-    private val proxy = Proxy(Proxy.Type.HTTP, InetSocketAddress("10.207.106.71", 3128))
+    //private val proxy = Proxy(Proxy.Type.HTTP, InetSocketAddress("10.207.106.71", 3128))
 
     fun loadProfile(userId: String?) {
         viewModelScope.launch {
+            viewModelUiState.update { it.copy(isLoading = true) }
+
             if (userId.isNullOrEmpty()) {
                 Log.e("loadProfile", "userId is null or empty")
+                viewModelUiState.update { it.copy(isLoading = false) }
                 return@launch
             }
 
@@ -174,12 +177,13 @@ class ProfileViewModel : ViewModel() {
                 .url("https://hgpmkdoyhscaubrwsjpg.supabase.co/rest/v1/profiles?user_id=eq.$userId")
                 .get()
                 .addHeader("apikey", API_KEY)
+                .addHeader("Authorization", "Bearer $API_KEY") // Добавьте эту строку
                 .build()
 
             val client = OkHttpClient.Builder()
                 .connectTimeout(30, TimeUnit.SECONDS)
                 .readTimeout(30, TimeUnit.SECONDS)
-                .proxy(proxy)
+//                .proxy(proxy)
                 .build()
 
             try {
@@ -189,52 +193,66 @@ class ProfileViewModel : ViewModel() {
 
                 Log.d("loadProfile", "HTTP Code: ${response.code}")
 
-                val body = try {
-                    response.body?.string()
-                } catch (e: IOException) {
-                    Log.e("loadProfile", "Failed to read body: ${e.message}")
-                    null
-                }
-
                 if (!response.isSuccessful) {
-                    val errorBody = body ?: "No body"
-                    Log.e("loadProfile", "Server error: ${response.code} $errorBody")
+                    Log.e("loadProfile", "Server error: ${response.code}")
+                    viewModelUiState.update { it.copy(isLoading = false) }
                     return@launch
                 }
 
+                val body = response.body?.string()
+
                 if (body.isNullOrBlank()) {
-                    Log.e("loadProfile", "Response body is empty")
+                    Log.d("loadProfile", "Profile not found, creating new one")
+                    // Профиль не найден - это нормально, оставляем пустые поля
+                    viewModelUiState.update {
+                        it.copy(
+                            firstName = "",
+                            lastname = "",
+                            address = "",
+                            phone = "",
+                            isLoading = false
+                        )
+                    }
                     return@launch
                 }
 
                 // Парсим JSON
                 val gson = Gson()
-                val profiles: List<ProfileResponse> = gson.fromJson(
-                    body,
-                    Array<ProfileResponse>::class.java
-                ).toList()
+                val profiles: Array<ProfileResponse> = gson.fromJson(body, Array<ProfileResponse>::class.java)
 
-                val profile = profiles.firstOrNull()
-                if (profile == null) {
-                    Log.e("loadProfile", "No profile found for userId: $userId")
+                if (profiles.isEmpty()) {
+                    Log.d("loadProfile", "No profile found in array")
+                    viewModelUiState.update {
+                        it.copy(
+                            firstName = "",
+                            lastname = "",
+                            address = "",
+                            phone = "",
+                            isLoading = false
+                        )
+                    }
                     return@launch
                 }
 
-                viewModelUiState.update { it.copy(
-                    firstName = profile.firstname ?: "",
-                    lastname = profile.lastname ?: "",
-                    address = profile.address ?: "",
-                    phone = profile.phone ?: ""
-                ) }
+                val profile = profiles[0]
 
-                Log.d("loadProfile", "Profile loaded: $profile")
+                viewModelUiState.update {
+                    it.copy(
+                        firstName = profile.firstname ?: "",
+                        lastname = profile.lastname ?: "",
+                        address = profile.address ?: "",
+                        phone = profile.phone ?: "",
+                        avatarUrl = profile.photo,
+                        isLoading = false
+                    )
+                }
 
-            } catch (e: JsonSyntaxException) {
-                Log.e("loadProfile", "JSON parse error: ${e.message}")
-            } catch (e: IOException) {
-                Log.e("loadProfile", "Network error: ${e.message}")
+                Log.d("loadProfile", "Profile loaded successfully: $profile")
+
             } catch (e: Exception) {
-                Log.e("loadProfile", "Unexpected error: ${e.javaClass.simpleName}: ${e.message}")
+                Log.e("loadProfile", "Error: ${e.message}", e)
+                viewModelUiState.update { it.copy(isLoading = false) }
+                showMessage("Ошибка загрузки профиля: ${e.message}", "Ошибка")
             }
         }
     }

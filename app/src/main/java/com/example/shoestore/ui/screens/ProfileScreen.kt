@@ -4,6 +4,7 @@ import HomeWithBottomNavigation
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.foundation.background
@@ -48,32 +49,60 @@ import com.example.shoestore.ui.theme.TypographyApplication
 import com.example.shoestore.ui.viewmodel.ProfileViewModel
 
 @Composable
-fun ProfileScreen(modifier: Modifier = Modifier,  onProfile: () -> Unit = {}, onHome: () -> Unit = {}, onFavorite: () -> Unit = {}, onNotification: () -> Unit = {}, onCart: () -> Unit = {}, onOpenCamera: () -> Unit = {}, viewModel: ProfileViewModel) {
+fun ProfileScreen(
+    modifier: Modifier = Modifier,
+    onProfile: () -> Unit = {},
+    onHome: () -> Unit = {},
+    onFavorite: () -> Unit = {},
+    onNotification: () -> Unit = {},
+    onCart: () -> Unit = {},
+    onOpenCamera: () -> Unit = {},
+    viewModel: ProfileViewModel
+) {
     val uiState by viewModel.uiState.collectAsState()
-
-    var name by remember { mutableStateOf(uiState.firstName) }
-    var surname by remember { mutableStateOf(uiState.lastname) }
-    var phoneNumber by remember { mutableStateOf(uiState.phone) }
-    var address by remember { mutableStateOf(uiState.address) }
-    var isEdit by remember { mutableStateOf(value = false) }
-    val profileImage by viewModel.profileImage
     val context = LocalContext.current
 
-    val sharedPreferences: SharedPreferences = context.getSharedPreferences(
-        "my_app_preferences",
-        Context.MODE_PRIVATE
-    )
+    // Используем remember для хранения состояний, основанных на uiState
+    var name by remember(uiState.firstName) { mutableStateOf(uiState.firstName) }
+    var surname by remember(uiState.lastname) { mutableStateOf(uiState.lastname) }
+    var phoneNumber by remember(uiState.phone) { mutableStateOf(uiState.phone) }
+    var address by remember(uiState.address) { mutableStateOf(uiState.address) }
+    var isEdit by remember { mutableStateOf(false) }
+    val profileImage by viewModel.profileImage
+
+    val sharedPreferences = remember {
+        context.getSharedPreferences("my_app_preferences", Context.MODE_PRIVATE)
+    }
 
     val userId = sharedPreferences.getString("userId", null)
-    LaunchedEffect(uiState) {
+
+    // Используем LaunchedEffect для загрузки профиля при инициализации
+    LaunchedEffect(key1 = userId) {
         if (userId != null) {
+            Log.d("ProfileScreen", "Loading profile for userId: $userId")
             viewModel.loadProfile(userId)
         } else {
+            Log.e("ProfileScreen", "userId is null")
             viewModel.showMessage("Не найден ID пользователя")
         }
     }
-    val scope = rememberCoroutineScope()
 
+    // Обновляем локальные состояния при изменении uiState
+    LaunchedEffect(uiState.firstName) {
+        name = uiState.firstName
+    }
+
+    LaunchedEffect(uiState.lastname) {
+        surname = uiState.lastname
+    }
+
+    LaunchedEffect(uiState.phone) {
+        phoneNumber = uiState.phone
+    }
+
+    LaunchedEffect(uiState.address) {
+        address = uiState.address
+    }
 
     Column(
         modifier = Modifier.fillMaxSize().padding(10.dp),
