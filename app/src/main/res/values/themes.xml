@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.ShoeStore" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="AppTheme.SplashScreen" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/accent</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/app_splash_icon</item>
+        <item name="postSplashScreenTheme">@style/Theme.ShoeStore</item>
+    </style>
+
+</resources>
